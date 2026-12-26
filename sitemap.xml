@@ -8,23 +8,23 @@
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-dark.png</image:loc>
-      <image:title>Chalkboard dark theme with adaptive grid</image:title>
-      <image:caption>Chalkboard 2.0 infinite whiteboard in dark mode with inline shape text and a transparent-cutout arrow label.</image:caption>
+      <image:title>Chalkboard 2.3.0 dark theme</image:title>
+      <image:caption>Chalkboard 2.3.0 infinite whiteboard in dark mode with rounded shapes, frame, labeled arrow, and floating icon dock.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-light.png</image:loc>
-      <image:title>Chalkboard light theme with adaptive grid</image:title>
-      <image:caption>Chalkboard 2.0 infinite whiteboard in light mode with inline shape text and a labeled arrow.</image:caption>
+      <image:title>Chalkboard 2.3.0 light theme</image:title>
+      <image:caption>Chalkboard 2.3.0 infinite whiteboard in light mode with rounded shapes, frame, labeled arrow, and floating icon dock.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-dark.png</image:loc>
-      <image:title>Chalkboard floating Style Inspector</image:title>
-      <image:caption>Floating Style Inspector on a solid dark canvas with live system accent color.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-light.png</image:loc>
+      <image:title>Chalkboard repositionable Style Inspector</image:title>
+      <image:caption>Repositionable and collapsible Style Inspector panel in light mode.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/about-dark.png</image:loc>
-      <image:title>About Chalkboard 2.0.0</image:title>
-      <image:caption>About Chalkboard 2.0.0 native dialog on Linux.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/about-light.png</image:loc>
+      <image:title>About Chalkboard 2.3.0</image:title>
+      <image:caption>About Chalkboard 2.3.0 native dialog on Linux.</image:caption>
     </image:image>
   </url>
 </urlset>
