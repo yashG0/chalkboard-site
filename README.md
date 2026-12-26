@@ -2,7 +2,7 @@
 
 Official landing page for **[Chalkboard](https://github.com/yashG0/chalkboard)** — a fast, offline-first native infinite whiteboard for Linux built with Python, GTK4, and Libadwaita.
 
-**Live site:** [chalkboard-site.vercel.app](https://chalkboard-site.vercel.app)
+**Live site:** [chalkboard.yashgaurkar.me](https://chalkboard.yashgaurkar.me/)
 
 ## Features
 
@@ -22,6 +22,7 @@ chalkboard-site/
 ├── robots.txt          # Search crawler rules
 ├── sitemap.xml         # XML sitemap
 ├── site.webmanifest    # Web app manifest
+├── vercel.json         # Security & caching headers for Vercel
 └── assets/             # App logo, icons, and v2.0.0 screenshots
 ```
 
@@ -35,7 +36,7 @@ Open `http://localhost:8000` in your browser.
 
 ## Deployment
 
-Deployed directly as a static site on **Vercel** (`https://chalkboard-site.vercel.app`) with no build command or output directory override needed.
+Deployed directly as a static site on **Vercel** (`https://chalkboard.yashgaurkar.me/`) with no build command or output directory override needed.
 
 ## License
 

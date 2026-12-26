@@ -1,9 +1,30 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
-    <loc>https://chalkboard-site.vercel.app/</loc>
+    <loc>https://chalkboard.yashgaurkar.me/</loc>
     <lastmod>2026-12-26</lastmod>
-    <changefreq>monthly</changefreq>
+    <changefreq>weekly</changefreq>
     <priority>1.0</priority>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-dark.png</image:loc>
+      <image:title>Chalkboard dark theme with adaptive grid</image:title>
+      <image:caption>Chalkboard 2.0 infinite whiteboard in dark mode with inline shape text and a transparent-cutout arrow label.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-light.png</image:loc>
+      <image:title>Chalkboard light theme with adaptive grid</image:title>
+      <image:caption>Chalkboard 2.0 infinite whiteboard in light mode with inline shape text and a labeled arrow.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-dark.png</image:loc>
+      <image:title>Chalkboard floating Style Inspector</image:title>
+      <image:caption>Floating Style Inspector on a solid dark canvas with live system accent color.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/about-dark.png</image:loc>
+      <image:title>About Chalkboard 2.0.0</image:title>
+      <image:caption>About Chalkboard 2.0.0 native dialog on Linux.</image:caption>
+    </image:image>
   </url>
 </urlset>

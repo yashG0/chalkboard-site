@@ -1,11 +1,15 @@
 {
+  "id": "/",
   "name": "Chalkboard",
   "short_name": "Chalkboard",
   "description": "Fast, offline-first native infinite whiteboard for Linux.",
+  "lang": "en",
   "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#1e1e20",
   "theme_color": "#9141ac",
+  "categories": ["graphics", "productivity", "utilities"],
   "icons": [
     {
       "src": "assets/logo.svg",

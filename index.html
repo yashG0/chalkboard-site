@@ -4,26 +4,36 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chalkboard — Fast Native Infinite Whiteboard for Linux</title>
-  <meta name="description" content="Chalkboard is a lightweight, offline-first infinite whiteboard for Linux built with Python, GTK4, and Libadwaita. Draw shapes, curved arrows, sketchy diagrams, and inline multi-line text with zero accounts or cloud.">
-  <meta name="keywords" content="Chalkboard, Linux whiteboard, GNOME whiteboard, Wayland whiteboard, GTK4 whiteboard, Libadwaita, infinite canvas, tldraw alternative Linux, open source diagramming, offline whiteboard, Flatpak, AppImage, Excalidraw Linux alternative">
+  <meta name="description" content="Chalkboard is a fast, offline-first native infinite whiteboard for Linux (Wayland &amp; X11). Draw diagrams, curved arrows, sketchy shapes, and inline text with GTK4 and Libadwaita — zero accounts, GPL-3.0.">
+  <meta name="keywords" content="Chalkboard, Linux whiteboard, native Linux whiteboard, infinite canvas Linux, offline whiteboard, GTK4 whiteboard, Libadwaita, Wayland whiteboard, GNOME whiteboard, tldraw alternative Linux, Excalidraw Linux alternative, open source diagramming, Flatpak, AppImage, sketchy diagram tool">
   <meta name="author" content="Yash Gaurkar">
-  <meta name="robots" content="index, follow, max-image-preview:large">
+  <meta name="creator" content="Yash Gaurkar">
+  <meta name="publisher" content="Yash Gaurkar">
+  <meta name="application-name" content="Chalkboard">
+  <meta name="apple-mobile-web-app-title" content="Chalkboard">
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+  <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
   <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#1e1e20" media="(prefers-color-scheme: dark)">
   <meta name="color-scheme" content="light dark">
 
-  <link rel="canonical" href="https://chalkboard-site.vercel.app/">
+  <link rel="canonical" href="https://chalkboard.yashgaurkar.me/">
+  <link rel="alternate" hreflang="en" href="https://chalkboard.yashgaurkar.me/">
+  <link rel="alternate" hreflang="x-default" href="https://chalkboard.yashgaurkar.me/">
   <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
-  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+  <link rel="icon" type="image/png" sizes="512x512" href="assets/icon-512.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
 
   <!-- Open Graph -->
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chalkboard">
-  <meta property="og:title" content="Chalkboard — Native Infinite Whiteboard for Linux">
-  <meta property="og:description" content="Offline-first, open-source infinite whiteboard built with Python, GTK4, and Libadwaita. Zero accounts. GPL-3.0.">
-  <meta property="og:url" content="https://chalkboard-site.vercel.app/">
-  <meta property="og:image" content="https://chalkboard-site.vercel.app/assets/canvas-dark.png">
+  <meta property="og:title" content="Chalkboard — Fast Native Infinite Whiteboard for Linux">
+  <meta property="og:description" content="Offline-first, open-source infinite whiteboard for Linux built with Python, GTK4, and Libadwaita. Zero accounts. GPL-3.0.">
+  <meta property="og:url" content="https://chalkboard.yashgaurkar.me/">
+  <meta property="og:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
+  <meta property="og:image:secure_url" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
+  <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1290">
   <meta property="og:image:height" content="810">
   <meta property="og:image:alt" content="Chalkboard dark theme showing an infinite grid canvas with shapes and a labeled arrow">
@@ -31,98 +41,154 @@
 
   <!-- Twitter / X -->
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Chalkboard — Native Infinite Whiteboard for Linux">
+  <meta name="twitter:url" content="https://chalkboard.yashgaurkar.me/">
+  <meta name="twitter:title" content="Chalkboard — Fast Native Infinite Whiteboard for Linux">
   <meta name="twitter:description" content="Fast, offline-first infinite whiteboard for Linux built with GTK4 and Libadwaita. Zero accounts. GPL-3.0.">
-  <meta name="twitter:image" content="https://chalkboard-site.vercel.app/assets/canvas-dark.png">
+  <meta name="twitter:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
   <meta name="twitter:image:alt" content="Chalkboard whiteboard app running on Linux in dark mode">
 
-  <!-- Structured Data: SoftwareApplication -->
+  <!-- Structured Data: Linked @graph (WebSite, WebPage, Person, SoftwareApplication, FAQPage) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Chalkboard",
-    "alternateName": "me.yashgaurkar.Chalkboard",
-    "description": "A lightweight, offline-first native infinite whiteboard for Linux built with Python, GTK4, and Libadwaita.",
-    "applicationCategory": "GraphicsApplication",
-    "operatingSystem": "Linux (Wayland, X11)",
-    "softwareVersion": "2.0.0",
-    "datePublished": "2026-12-26",
-    "license": "https://www.gnu.org/licenses/gpl-3.0.html",
-    "url": "https://chalkboard-site.vercel.app/",
-    "downloadUrl": "https://github.com/yashG0/chalkboard/releases",
-    "codeRepository": "https://github.com/yashG0/chalkboard",
-    "screenshot": "https://chalkboard-site.vercel.app/assets/canvas-dark.png",
-    "image": "https://chalkboard-site.vercel.app/assets/icon-512.png",
-    "author": {
-      "@type": "Person",
-      "name": "Yash Gaurkar",
-      "url": "https://github.com/yashG0"
-    },
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "featureList": [
-      "Infinite pan-and-zoom canvas with adaptive grid, dots, and solid backgrounds",
-      "Geometric shapes, curved arrows with border anchoring, frames, sticky notes, and highlighter",
-      "Inline multi-line Pango-measured text with Sans, Serif, and Mono fonts",
-      "Transparent stroke cutouts for line and arrow labels",
-      "Single-stroke organic sketchy rendering mode",
-      "Live system accent color support",
-      "Pressure-sensitive freehand drawing with Gtk.GestureStylus",
-      ".chalk ZIP archive format with backward compatibility for .chalkboard.json",
-      "SVG and PNG export with transparent backgrounds and Wayland clipboard copy"
-    ]
-  }
-  </script>
-
-  <!-- Structured Data: FAQPage -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
+    "@graph": [
       {
-        "@type": "Question",
-        "name": "Does Chalkboard require an account or internet connection?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. Chalkboard is 100% offline-first and stores everything locally in .chalk or .chalkboard.json files. There are no accounts, servers, telemetry, or cloud dependencies."
+        "@type": "Person",
+        "@id": "https://chalkboard.yashgaurkar.me/#author",
+        "name": "Yash Gaurkar",
+        "url": "https://yashgaurkar.me",
+        "sameAs": [
+          "https://github.com/yashG0"
+        ]
+      },
+      {
+        "@type": "WebSite",
+        "@id": "https://chalkboard.yashgaurkar.me/#website",
+        "url": "https://chalkboard.yashgaurkar.me/",
+        "name": "Chalkboard",
+        "description": "Official website for Chalkboard, a fast, offline-first native infinite whiteboard for Linux.",
+        "inLanguage": "en",
+        "publisher": {
+          "@id": "https://chalkboard.yashgaurkar.me/#author"
         }
       },
       {
-        "@type": "Question",
-        "name": "Does Chalkboard work on Wayland?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Chalkboard is built with GTK4 and Libadwaita for native Wayland and X11 support, including Wayland-compatible PNG and SVG clipboard copy, pinch-to-zoom, and live system accent colors."
+        "@type": "WebPage",
+        "@id": "https://chalkboard.yashgaurkar.me/#webpage",
+        "url": "https://chalkboard.yashgaurkar.me/",
+        "name": "Chalkboard — Fast Native Infinite Whiteboard for Linux",
+        "description": "Chalkboard is a fast, offline-first native infinite whiteboard for Linux (Wayland & X11). Draw diagrams, curved arrows, sketchy shapes, and inline text with GTK4 and Libadwaita.",
+        "inLanguage": "en",
+        "datePublished": "2026-12-26",
+        "dateModified": "2026-12-26",
+        "isPartOf": {
+          "@id": "https://chalkboard.yashgaurkar.me/#website"
+        },
+        "about": {
+          "@id": "https://chalkboard.yashgaurkar.me/#software"
+        },
+        "primaryImageOfPage": {
+          "@type": "ImageObject",
+          "url": "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png",
+          "width": 1290,
+          "height": 810
         }
       },
       {
-        "@type": "Question",
-        "name": "Can I open older .chalkboard.json boards in Chalkboard 2.0?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Chalkboard 2.0 introduces the ZIP-based .chalk format with deduplicated embedded PNG assets while remaining fully backward-compatible with all 1.x .chalkboard.json files."
-        }
+        "@type": "SoftwareApplication",
+        "@id": "https://chalkboard.yashgaurkar.me/#software",
+        "name": "Chalkboard",
+        "alternateName": "me.yashgaurkar.Chalkboard",
+        "description": "A lightweight, offline-first native infinite whiteboard for Linux built with Python, GTK4, and Libadwaita.",
+        "applicationCategory": "GraphicsApplication",
+        "applicationSubCategory": "Whiteboard & Diagramming",
+        "operatingSystem": "Linux (Wayland, X11)",
+        "softwareRequirements": "Linux with Flatpak (GNOME 51 runtime) or Python 3, GTK4, Libadwaita, Cairo, and Pango",
+        "softwareVersion": "2.0.0",
+        "datePublished": "2026-12-26",
+        "license": "https://www.gnu.org/licenses/gpl-3.0.html",
+        "isAccessibleForFree": true,
+        "url": "https://chalkboard.yashgaurkar.me/",
+        "downloadUrl": "https://github.com/yashG0/chalkboard/releases",
+        "installUrl": "https://github.com/yashG0/chalkboard/releases",
+        "releaseNotes": "https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md",
+        "codeRepository": "https://github.com/yashG0/chalkboard",
+        "keywords": "Linux whiteboard, infinite canvas, GTK4, Libadwaita, offline diagramming, Wayland, Flatpak, AppImage",
+        "image": "https://chalkboard.yashgaurkar.me/assets/icon-512.png",
+        "screenshot": [
+          "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png",
+          "https://chalkboard.yashgaurkar.me/assets/canvas-light.png",
+          "https://chalkboard.yashgaurkar.me/assets/inspector-dark.png",
+          "https://chalkboard.yashgaurkar.me/assets/about-dark.png"
+        ],
+        "author": {
+          "@id": "https://chalkboard.yashgaurkar.me/#author"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "featureList": [
+          "Infinite pan-and-zoom canvas with adaptive grid, dots, and solid backgrounds",
+          "Geometric shapes, curved arrows with border anchoring, frames, sticky notes, and highlighter",
+          "Inline multi-line Pango-measured text with Sans, Serif, and Mono fonts",
+          "Transparent stroke cutouts for line and arrow labels",
+          "Single-stroke organic sketchy rendering mode",
+          "Live system accent color support",
+          "Pressure-sensitive freehand drawing with Gtk.GestureStylus",
+          ".chalk ZIP archive format with backward compatibility for .chalkboard.json",
+          "SVG and PNG export with transparent backgrounds and Wayland clipboard copy"
+        ]
       },
       {
-        "@type": "Question",
-        "name": "Should I install the Flatpak or the AppImage?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "For a self-contained install that works on any Linux distribution, use the Flatpak bundle. The AppImage bundles Chalkboard's code and assets and uses your host system's Python 3, GTK4, Libadwaita, Cairo, and Pango libraries."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does Chalkboard support drawing tablets and multi-language text?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Freehand strokes support stylus pressure via Gtk.GestureStylus, and wrapped text measurement uses Pango so wide glyphs and scripts like Devanagari/Hindi wrap accurately across the editor, canvas, PNG, and SVG exports."
-        }
+        "@type": "FAQPage",
+        "@id": "https://chalkboard.yashgaurkar.me/#faq",
+        "isPartOf": {
+          "@id": "https://chalkboard.yashgaurkar.me/#webpage"
+        },
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Does Chalkboard require an account or internet connection?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Chalkboard is 100% offline-first and stores everything locally in .chalk or .chalkboard.json files. There are no accounts, servers, telemetry, or cloud dependencies."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Chalkboard work on Wayland?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Chalkboard is built with GTK4 and Libadwaita for native Wayland and X11 support, including Wayland-compatible PNG and SVG clipboard copy, pinch-to-zoom, and live system accent colors."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can I open older .chalkboard.json boards in Chalkboard 2.0?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Chalkboard 2.0 introduces the ZIP-based .chalk format with deduplicated embedded PNG assets while remaining fully backward-compatible with all 1.x .chalkboard.json files."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Should I install the Flatpak or the AppImage?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "For a self-contained install that works on any Linux distribution, use the Flatpak bundle. The AppImage bundles Chalkboard's code and assets and uses your host system's Python 3, GTK4, Libadwaita, Cairo, and Pango libraries."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does Chalkboard support drawing tablets and multi-language text?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. Freehand strokes support stylus pressure via Gtk.GestureStylus, and wrapped text measurement uses Pango so wide glyphs and scripts like Devanagari/Hindi wrap accurately across the editor, canvas, PNG, and SVG exports."
+            }
+          }
+        ]
       }
     ]
   }
