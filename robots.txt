@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://yashg0.github.io/chalkboard-site/sitemap.xml
+Sitemap: https://chalkboard-site.vercel.app/sitemap.xml

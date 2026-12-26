@@ -38,6 +38,48 @@
 
   applyTheme(root.getAttribute('data-theme') || 'system');
 
+  // Mobile navigation toggle
+  const menuToggle = document.getElementById('menu-toggle');
+  const primaryNav = document.getElementById('primary-nav');
+
+  function setMenuOpen(open) {
+    if (!menuToggle || !primaryNav) return;
+    menuToggle.setAttribute('aria-expanded', String(open));
+    primaryNav.classList.toggle('is-open', open);
+  }
+
+  if (menuToggle && primaryNav) {
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    });
+
+    primaryNav.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setMenuOpen(false));
+    });
+
+    document.addEventListener('click', (e) => {
+      if (
+        primaryNav.classList.contains('is-open') &&
+        !primaryNav.contains(e.target) &&
+        !menuToggle.contains(e.target)
+      ) {
+        setMenuOpen(false);
+      }
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
+        setMenuOpen(false);
+        menuToggle.focus();
+      }
+    });
+
+    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+      if (e.matches) setMenuOpen(false);
+    });
+  }
+
   // Hero canvas background preview toggle (mirrors Chalkboard's own Preferences)
   const heroSurface = document.getElementById('hero-surface');
   document.querySelectorAll('.hero-bg-toggle .chip').forEach((chip) => {
