@@ -463,12 +463,13 @@
         <div class="section-head">
           <p class="eyebrow">Get Chalkboard 2.3.0</p>
           <h2 id="download-title">Install on Linux in seconds</h2>
-          <p class="section-sub">Choose the self-contained Flatpak bundle, the lightweight AppImage, or build straight from source with Meson.</p>
+          <p class="section-sub">Choose the self-contained Flatpak bundle, the Debian/Ubuntu <code>.deb</code> package, the lightweight AppImage, or build straight from source with Meson.</p>
         </div>
 
         <div class="install-box">
           <div class="install-tabs" role="tablist" aria-label="Installation method">
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="inst-flatpak" id="tab-flatpak">Flatpak</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-deb" id="tab-deb">.deb (Ubuntu/Debian)</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-appimage" id="tab-appimage">AppImage</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-source" id="tab-source">Build from Source</button>
           </div>
@@ -481,6 +482,15 @@ flatpak run me.yashgaurkar.Chalkboard</code></pre>
               <button type="button" class="copy-btn" data-copy="flatpak install --user Chalkboard-2.3.0-x86_64.flatpak&#10;flatpak run me.yashgaurkar.Chalkboard">Copy</button>
             </div>
             <p class="checksum">SHA-256: <code>a535a64f13bdcf35c74e860c22552b16fec4738326ddcf75feb9e0545e36956c</code></p>
+          </div>
+
+          <div class="install-panel" id="inst-deb" role="tabpanel" aria-labelledby="tab-deb" hidden>
+            <p class="panel-note">For Ubuntu, Debian, and Linux Mint. Automatically installs GTK4, Libadwaita, PyGObject, and Pycairo dependencies.</p>
+            <div class="code-wrap">
+              <pre><code>sudo apt install ./chalkboard_2.3.0_all.deb</code></pre>
+              <button type="button" class="copy-btn" data-copy="sudo apt install ./chalkboard_2.3.0_all.deb">Copy</button>
+            </div>
+            <p class="checksum">SHA-256: <code>547ccaeee038c9f97bce9d6dfb54d0eb1171b6b4c44f6ab1571ac9130cfbfe9e</code></p>
           </div>
 
           <div class="install-panel" id="inst-appimage" role="tabpanel" aria-labelledby="tab-appimage" hidden>
