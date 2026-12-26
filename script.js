@@ -110,11 +110,15 @@
     });
   });
 
-  // Screenshot gallery switcher + lightbox
+  // Screenshot gallery switcher + preload + lightbox
   const galleryPanel = document.getElementById('gallery-panel');
   const galleryImg = document.getElementById('gallery-img');
   const galleryCaption = document.getElementById('gallery-caption');
   document.querySelectorAll('.gallery-tabs .tab-btn').forEach((btn) => {
+    if (btn.dataset.shot) {
+      const preload = new Image();
+      preload.src = btn.dataset.shot;
+    }
     btn.addEventListener('click', () => {
       document.querySelectorAll('.gallery-tabs .tab-btn').forEach((b) => {
         b.classList.remove('is-active');
