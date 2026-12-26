@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Chalkboard — Fast Native Infinite Whiteboard for Linux</title>
-  <meta name="description" content="Chalkboard is a fast, offline-first native infinite whiteboard for Linux (Wayland &amp; X11). Draw diagrams, curved arrows, sketchy shapes, and inline text with GTK4 and Libadwaita — zero accounts, GPL-3.0.">
+  <meta name="description" content="Chalkboard is a fast, offline-first infinite whiteboard for Linux built with GTK4 and Libadwaita. Zero accounts, Wayland-native, GPL-3.0 open source.">
   <meta name="keywords" content="Chalkboard, Linux whiteboard, native Linux whiteboard, infinite canvas Linux, offline whiteboard, GTK4 whiteboard, Libadwaita, Wayland whiteboard, GNOME whiteboard, tldraw alternative Linux, Excalidraw Linux alternative, open source diagramming, Flatpak, AppImage, sketchy diagram tool">
   <meta name="author" content="Yash Gaurkar">
   <meta name="creator" content="Yash Gaurkar">
@@ -104,7 +104,7 @@
         "applicationSubCategory": "Whiteboard & Diagramming",
         "operatingSystem": "Linux (Wayland, X11)",
         "softwareRequirements": "Linux with Flatpak (GNOME 51 runtime) or Python 3, GTK4, Libadwaita, Cairo, and Pango",
-        "softwareVersion": "2.0.0",
+        "softwareVersion": "2.3.0",
         "datePublished": "2026-12-26",
         "license": "https://www.gnu.org/licenses/gpl-3.0.html",
         "isAccessibleForFree": true,
@@ -204,8 +204,8 @@
     })();
   </script>
 
-  <link rel="preload" href="styles.css" as="style">
-  <link rel="stylesheet" href="styles.css">
+  <link rel="preload" href="styles.css?v=2.3.0" as="style">
+  <link rel="stylesheet" href="styles.css?v=2.3.0">
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -260,7 +260,7 @@
         <div class="hero-copy">
           <a class="version-pill" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">
             <span class="dot" aria-hidden="true"></span>
-            <span>Version 2.0.0</span>
+            <span>Version 2.3.0</span>
             <span class="sep" aria-hidden="true">·</span>
             <span>Free &amp; Open Source (GPL-3.0)</span>
           </a>
@@ -273,7 +273,7 @@
           <div class="cta-row">
             <a class="btn btn-primary" href="#download">
               <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M8 2v8m0 0-3-3m3 3 3-3M2.5 12.5h11" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-              Download v2.0.0
+              Download v2.3.0
             </a>
             <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard" target="_blank" rel="noopener noreferrer">
               View on GitHub
@@ -461,7 +461,7 @@
     <section class="section section-alt" id="download" aria-labelledby="download-title">
       <div class="container">
         <div class="section-head">
-          <p class="eyebrow">Get Chalkboard 2.0.0</p>
+          <p class="eyebrow">Get Chalkboard 2.3.0</p>
           <h2 id="download-title">Install on Linux in seconds</h2>
           <p class="section-sub">Choose the self-contained Flatpak bundle, the lightweight AppImage, or build straight from source with Meson.</p>
         </div>
@@ -476,21 +476,21 @@
           <div class="install-panel" id="inst-flatpak" role="tabpanel" aria-labelledby="tab-flatpak">
             <p class="panel-note"><strong>Recommended.</strong> Self-contained sandboxed package using the GNOME 51 runtime.</p>
             <div class="code-wrap">
-              <pre><code>flatpak install --user Chalkboard-2.0.0-x86_64.flatpak
+              <pre><code>flatpak install --user Chalkboard-2.3.0-x86_64.flatpak
 flatpak run me.yashgaurkar.Chalkboard</code></pre>
-              <button type="button" class="copy-btn" data-copy="flatpak install --user Chalkboard-2.0.0-x86_64.flatpak&#10;flatpak run me.yashgaurkar.Chalkboard">Copy</button>
+              <button type="button" class="copy-btn" data-copy="flatpak install --user Chalkboard-2.3.0-x86_64.flatpak&#10;flatpak run me.yashgaurkar.Chalkboard">Copy</button>
             </div>
-            <p class="checksum">SHA-256: <code>c540c0a16807f50db6429b6e0ebf0a372fce70ae0f445462e43a019e46d1d062</code></p>
+            <p class="checksum">SHA-256: <code>a535a64f13bdcf35c74e860c22552b16fec4738326ddcf75feb9e0545e36956c</code></p>
           </div>
 
           <div class="install-panel" id="inst-appimage" role="tabpanel" aria-labelledby="tab-appimage" hidden>
             <p class="panel-note">Lightweight AppImage (~1 MB). Uses your host system's Python 3, GTK4, Libadwaita, Cairo, and Pango libraries.</p>
             <div class="code-wrap">
-              <pre><code>chmod +x Chalkboard-2.0.0-x86_64.AppImage
-./Chalkboard-2.0.0-x86_64.AppImage</code></pre>
-              <button type="button" class="copy-btn" data-copy="chmod +x Chalkboard-2.0.0-x86_64.AppImage&#10;./Chalkboard-2.0.0-x86_64.AppImage">Copy</button>
+              <pre><code>chmod +x Chalkboard-2.3.0-x86_64.AppImage
+./Chalkboard-2.3.0-x86_64.AppImage</code></pre>
+              <button type="button" class="copy-btn" data-copy="chmod +x Chalkboard-2.3.0-x86_64.AppImage&#10;./Chalkboard-2.3.0-x86_64.AppImage">Copy</button>
             </div>
-            <p class="checksum">SHA-256: <code>66162c432bdf65ec75a0ee9a8069af6d9636cd851227b3f561dc7044cbfbd35d</code></p>
+            <p class="checksum">SHA-256: <code>6da7d9e6c3c47f83146b9cd657531535c85342284363f52e2cdbb1403ab823d1</code></p>
           </div>
 
           <div class="install-panel" id="inst-source" role="tabpanel" aria-labelledby="tab-source" hidden>
@@ -507,7 +507,7 @@ meson compile -C builddir &amp;&amp; meson install -C builddir
 
           <div class="install-footer">
             <a class="btn btn-primary" href="https://github.com/yashG0/chalkboard/releases" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
-            <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Read v2.0.0 Release Notes</a>
+            <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Read v2.3.0 Release Notes</a>
           </div>
         </div>
       </div>
@@ -566,9 +566,9 @@ meson compile -C builddir &amp;&amp; meson install -C builddir
   <!-- Lightbox dialog -->
   <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
-    <img id="lightbox-img" src="assets/canvas-dark.png" alt="">
+    <img id="lightbox-img" src="assets/canvas-dark.png" alt="" width="1290" height="810" loading="lazy">
   </dialog>
 
-  <script src="script.js" defer></script>
+  <script src="script.js?v=2.3.0" defer></script>
 </body>
 </html>
