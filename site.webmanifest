@@ -1,0 +1,21 @@
+{
+  "name": "Chalkboard",
+  "short_name": "Chalkboard",
+  "description": "Fast, offline-first native infinite whiteboard for GNOME and Linux.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#1e1e20",
+  "theme_color": "#9141ac",
+  "icons": [
+    {
+      "src": "assets/logo.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

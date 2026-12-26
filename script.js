@@ -1,0 +1,128 @@
+(() => {
+  const root = document.documentElement;
+  const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
+  const heroImg = document.getElementById('hero-preview-img');
+  const themeButtons = document.querySelectorAll('.theme-btn');
+
+  function effectiveDark(mode) {
+    return mode === 'dark' || (mode === 'system' && mediaDark.matches);
+  }
+
+  function applyTheme(mode) {
+    const safe = ['system', 'light', 'dark'].includes(mode) ? mode : 'system';
+    root.setAttribute('data-theme', safe);
+    try {
+      localStorage.setItem('chalkboard-theme', safe);
+    } catch (_) {}
+
+    themeButtons.forEach((btn) => {
+      const active = btn.dataset.themeValue === safe;
+      btn.setAttribute('aria-checked', String(active));
+    });
+
+    if (heroImg) {
+      const isDark = effectiveDark(safe);
+      heroImg.src = isDark ? heroImg.dataset.dark : heroImg.dataset.light;
+    }
+  }
+
+  themeButtons.forEach((btn) => {
+    btn.addEventListener('click', () => applyTheme(btn.dataset.themeValue));
+  });
+
+  mediaDark.addEventListener('change', () => {
+    if (root.getAttribute('data-theme') === 'system') {
+      applyTheme('system');
+    }
+  });
+
+  applyTheme(root.getAttribute('data-theme') || 'system');
+
+  // Hero canvas background preview toggle (mirrors Chalkboard's own Preferences)
+  const heroSurface = document.getElementById('hero-surface');
+  document.querySelectorAll('.hero-bg-toggle .chip').forEach((chip) => {
+    chip.addEventListener('click', () => {
+      document.querySelectorAll('.hero-bg-toggle .chip').forEach((c) => c.classList.remove('is-active'));
+      chip.classList.add('is-active');
+      if (heroSurface) {
+        heroSurface.classList.remove('bg-grid', 'bg-dots', 'bg-solid');
+        heroSurface.classList.add(`bg-${chip.dataset.bg}`);
+      }
+    });
+  });
+
+  // Screenshot gallery switcher + lightbox
+  const galleryPanel = document.getElementById('gallery-panel');
+  const galleryImg = document.getElementById('gallery-img');
+  const galleryCaption = document.getElementById('gallery-caption');
+  document.querySelectorAll('.gallery-tabs .tab-btn').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.gallery-tabs .tab-btn').forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-selected', 'false');
+      });
+      btn.classList.add('is-active');
+      btn.setAttribute('aria-selected', 'true');
+      if (galleryPanel && btn.id) {
+        galleryPanel.setAttribute('aria-labelledby', btn.id);
+      }
+      if (galleryImg) {
+        galleryImg.src = btn.dataset.shot;
+        galleryImg.alt = btn.dataset.caption;
+      }
+      if (galleryCaption) {
+        galleryCaption.textContent = btn.dataset.caption;
+      }
+    });
+  });
+
+  const lightbox = document.getElementById('lightbox');
+  const lightboxImg = document.getElementById('lightbox-img');
+  const zoomBtn = document.getElementById('gallery-zoom-btn');
+  const closeBtn = document.getElementById('lightbox-close');
+
+  if (zoomBtn && lightbox && lightboxImg && galleryImg) {
+    zoomBtn.addEventListener('click', () => {
+      lightboxImg.src = galleryImg.src;
+      lightboxImg.alt = galleryImg.alt;
+      lightbox.showModal();
+    });
+  }
+  if (closeBtn && lightbox) {
+    closeBtn.addEventListener('click', () => lightbox.close());
+  }
+  if (lightbox) {
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) lightbox.close();
+    });
+  }
+
+  // Install method tabs
+  const installTabs = document.querySelectorAll('.install-tabs .tab-btn');
+  installTabs.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      installTabs.forEach((b) => {
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+        const panel = document.getElementById(b.getAttribute('aria-controls'));
+        if (panel) panel.hidden = !active;
+      });
+    });
+  });
+
+  // Copy buttons
+  document.querySelectorAll('.copy-btn').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const text = btn.dataset.copy || '';
+      try {
+        await navigator.clipboard.writeText(text);
+        const orig = btn.textContent;
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = orig; }, 1600);
+      } catch (_) {
+        btn.textContent = 'Select & copy';
+      }
+    });
+  });
+})();
