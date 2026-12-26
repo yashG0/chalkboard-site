@@ -80,6 +80,23 @@
     });
   }
 
+  // Brand logo click always scrolls smoothly to very top of page
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  document.querySelectorAll('.brand').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (primaryNav) primaryNav.classList.remove('is-open');
+      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion.matches ? 'auto' : 'smooth',
+      });
+      if (window.location.hash) {
+        history.replaceState(null, '', window.location.pathname + window.location.search);
+      }
+    });
+  });
+
   // Hero canvas background preview toggle (mirrors Chalkboard's own Preferences)
   const heroSurface = document.getElementById('hero-surface');
   document.querySelectorAll('.hero-bg-toggle .chip').forEach((chip) => {

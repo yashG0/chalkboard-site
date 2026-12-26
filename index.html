@@ -31,8 +31,8 @@
   <meta property="og:title" content="Chalkboard — Fast Native Infinite Whiteboard for Linux">
   <meta property="og:description" content="Offline-first, open-source infinite whiteboard for Linux built with Python, GTK4, and Libadwaita. Zero accounts. GPL-3.0.">
   <meta property="og:url" content="https://chalkboard.yashgaurkar.me/">
-  <meta property="og:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
-  <meta property="og:image:secure_url" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
+  <meta property="og:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png?v=2.3.0">
+  <meta property="og:image:secure_url" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png?v=2.3.0">
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1290">
   <meta property="og:image:height" content="810">
@@ -44,7 +44,7 @@
   <meta name="twitter:url" content="https://chalkboard.yashgaurkar.me/">
   <meta name="twitter:title" content="Chalkboard — Fast Native Infinite Whiteboard for Linux">
   <meta name="twitter:description" content="Fast, offline-first infinite whiteboard for Linux built with GTK4 and Libadwaita. Zero accounts. GPL-3.0.">
-  <meta name="twitter:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png">
+  <meta name="twitter:image" content="https://chalkboard.yashgaurkar.me/assets/canvas-dark.png?v=2.3.0">
   <meta name="twitter:image:alt" content="Chalkboard whiteboard app running on Linux in dark mode">
 
   <!-- Structured Data: Linked @graph (WebSite, WebPage, Person, SoftwareApplication, FAQPage) -->
@@ -89,7 +89,7 @@
         },
         "primaryImageOfPage": {
           "@type": "ImageObject",
-          "url": "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png",
+          "url": "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png?v=2.3.0",
           "width": 1290,
           "height": 810
         }
@@ -116,10 +116,10 @@
         "keywords": "Linux whiteboard, infinite canvas, GTK4, Libadwaita, offline diagramming, Wayland, Flatpak, AppImage",
         "image": "https://chalkboard.yashgaurkar.me/assets/icon-512.png",
         "screenshot": [
-          "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png",
-          "https://chalkboard.yashgaurkar.me/assets/canvas-light.png",
-          "https://chalkboard.yashgaurkar.me/assets/inspector-light.png",
-          "https://chalkboard.yashgaurkar.me/assets/about-light.png"
+          "https://chalkboard.yashgaurkar.me/assets/canvas-dark.png?v=2.3.0",
+          "https://chalkboard.yashgaurkar.me/assets/canvas-light.png?v=2.3.0",
+          "https://chalkboard.yashgaurkar.me/assets/inspector-light.png?v=2.3.0",
+          "https://chalkboard.yashgaurkar.me/assets/about-light.png?v=2.3.0"
         ],
         "author": {
           "@id": "https://chalkboard.yashgaurkar.me/#author"
@@ -207,10 +207,10 @@
   <link rel="preload" href="styles.css?v=2.3.1" as="style">
   <link rel="stylesheet" href="styles.css?v=2.3.1">
 </head>
-<body>
+<body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
 
-  <header class="site-header" id="top">
+  <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="#top" aria-label="Chalkboard home">
         <img src="assets/logo.svg" alt="" width="32" height="32">
@@ -292,9 +292,9 @@
           <div class="shot-frame">
             <img
               id="hero-preview-img"
-              src="assets/canvas-dark.png"
-              data-dark="assets/canvas-dark.png"
-              data-light="assets/canvas-light.png"
+              src="assets/canvas-dark.png?v=2.3.0"
+              data-dark="assets/canvas-dark.png?v=2.3.0"
+              data-light="assets/canvas-light.png?v=2.3.0"
               alt="Chalkboard 2.0 infinite whiteboard showing connected shapes, inline text, a labeled arrow, and adaptive grid on Linux"
               width="1290"
               height="810"
@@ -399,15 +399,15 @@
         </div>
 
         <div class="gallery-tabs" role="tablist" aria-label="Application screenshots">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="gallery-panel" id="tab-dark" data-shot="assets/canvas-dark.png" data-caption="Dark theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock.">Dark Theme</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-light" data-shot="assets/canvas-light.png" data-caption="Light theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock.">Light Theme</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-inspector" data-shot="assets/inspector-light.png" data-caption="Repositionable and collapsible Style Inspector panel in light theme.">Style Inspector</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-about" data-shot="assets/about-light.png" data-caption="About Chalkboard 2.3.0 native dialog on Linux.">About Dialog</button>
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="gallery-panel" id="tab-dark" data-shot="assets/canvas-dark.png?v=2.3.0" data-caption="Dark theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock.">Dark Theme</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-light" data-shot="assets/canvas-light.png?v=2.3.0" data-caption="Light theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock.">Light Theme</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-inspector" data-shot="assets/inspector-light.png?v=2.3.0" data-caption="Repositionable and collapsible Style Inspector panel in light theme.">Style Inspector</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-about" data-shot="assets/about-light.png?v=2.3.0" data-caption="About Chalkboard 2.3.0 native dialog on Linux.">About Dialog</button>
         </div>
 
         <figure class="gallery-stage" id="gallery-panel" role="tabpanel" aria-labelledby="tab-dark">
           <button type="button" class="shot-zoom" id="gallery-zoom-btn" aria-label="Enlarge screenshot">
-            <img id="gallery-img" src="assets/canvas-dark.png" alt="Dark theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock." width="1290" height="810" loading="lazy">
+            <img id="gallery-img" src="assets/canvas-dark.png?v=2.3.0" alt="Dark theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock." width="1290" height="810" loading="lazy">
           </button>
           <figcaption id="gallery-caption">Dark theme with rounded shapes, frame, transparent-cutout arrow label, and floating icon dock.</figcaption>
         </figure>
@@ -566,9 +566,9 @@ meson compile -C builddir &amp;&amp; meson install -C builddir
   <!-- Lightbox dialog -->
   <dialog class="lightbox" id="lightbox" aria-label="Screenshot preview">
     <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close preview">&times;</button>
-    <img id="lightbox-img" src="assets/canvas-dark.png" alt="" width="1290" height="810" loading="lazy">
+    <img id="lightbox-img" src="assets/canvas-dark.png?v=2.3.0" alt="" width="1290" height="810" loading="lazy">
   </dialog>
 
-  <script src="script.js?v=2.3.0" defer></script>
+  <script src="script.js?v=2.3.2" defer></script>
 </body>
 </html>
