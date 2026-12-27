@@ -96,8 +96,11 @@
     })();
   </script>
 
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" href="assets/fonts/Shantell_Sans-Informal_Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.0">
+  <link rel="stylesheet" href="styles.css?v=3.1">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -140,7 +143,7 @@
 
   <main id="main">
     <!-- Hero -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero bg-solid" id="hero-surface" aria-labelledby="hero-title">
       <div class="wrap">
         <div class="hero-text">
           <p class="hero-kicker">Python · GTK4 · Libadwaita</p>
@@ -154,8 +157,10 @@
 
           <div class="hero-actions">
             <a class="btn-primary" href="#download">Download v2.6.1 for Linux</a>
-            <a class="text-link" href="#download" id="beta-jump">Windows &amp; macOS beta</a>
-            <a class="text-link" href="https://github.com/yashG0/chalkboard" target="_blank" rel="noopener noreferrer">Source code</a>
+            <div class="hero-secondary-links">
+              <a class="text-link" href="#download" id="beta-jump">Windows &amp; macOS beta</a>
+              <a class="text-link" href="https://github.com/yashG0/chalkboard" target="_blank" rel="noopener noreferrer">Source code</a>
+            </div>
           </div>
           <p class="hero-meta">
             Stable on Linux (Wayland &amp; X11). Unsigned preview builds for Windows and macOS are up on
@@ -165,27 +170,25 @@
       </div>
 
       <div class="wrap-wide hero-stage">
-        <div class="desk-surface bg-grid" id="hero-surface">
-          <button type="button" class="window-shot" id="hero-zoom-btn" aria-label="Enlarge Chalkboard screenshot">
-            <img
-              id="hero-preview-img"
-              src="assets/canvas-dark.png?v=2.3.0"
-              data-dark="assets/canvas-dark.png?v=2.3.0"
-              data-light="assets/canvas-light.png?v=2.3.0"
-              alt="Chalkboard running natively on Linux showing connected shapes, text, and a labeled arrow"
-              width="1290"
-              height="810"
-              fetchpriority="high"
-            >
-          </button>
-          <div class="stage-bar">
-            <span class="stage-caption">Follows your desktop theme and accent color. Click image to zoom.</span>
-            <div class="bg-toggle hero-bg-toggle" role="group" aria-label="Backdrop style">
-              <span class="label">Backdrop:</span>
-              <button type="button" class="chip is-active" data-bg="grid">Grid</button>
-              <button type="button" class="chip" data-bg="dots">Dots</button>
-              <button type="button" class="chip" data-bg="solid">Plain</button>
-            </div>
+        <button type="button" class="window-shot" id="hero-zoom-btn" aria-label="Enlarge Chalkboard screenshot">
+          <img
+            id="hero-preview-img"
+            src="assets/canvas-dark.png?v=2.3.0"
+            data-dark="assets/canvas-dark.png?v=2.3.0"
+            data-light="assets/canvas-light.png?v=2.3.0"
+            alt="Chalkboard running natively on Linux showing connected shapes, text, and a labeled arrow"
+            width="1290"
+            height="810"
+            fetchpriority="high"
+          >
+        </button>
+        <div class="wrap stage-bar" style="padding-inline: 18px;">
+          <span class="stage-caption">Follows your desktop theme and accent color. Click image to zoom.</span>
+          <div class="bg-toggle hero-bg-toggle" role="group" aria-label="Backdrop style">
+            <span class="label">Backdrop:</span>
+            <button type="button" class="chip" data-bg="grid">Grid</button>
+            <button type="button" class="chip" data-bg="dots">Dots</button>
+            <button type="button" class="chip is-active" data-bg="solid">Plain</button>
           </div>
         </div>
       </div>
@@ -376,8 +379,10 @@ chalkboard</code></pre>
 
         <div class="download-links">
           <a class="btn-primary" href="https://github.com/yashG0/chalkboard/releases/tag/v2.6.1" target="_blank" rel="noopener noreferrer">v2.6.1 Release (Linux)</a>
-          <a class="text-link" href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.1" target="_blank" rel="noopener noreferrer">v2.7.0-beta.1 (Windows &amp; macOS)</a>
-          <a class="text-link" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+          <div class="extra-links">
+            <a class="text-link" href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.1" target="_blank" rel="noopener noreferrer">v2.7.0-beta.1 (Windows &amp; macOS)</a>
+            <a class="text-link" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Changelog</a>
+          </div>
         </div>
       </div>
     </section>
@@ -389,19 +394,19 @@ chalkboard</code></pre>
 
         <div class="faq-list">
           <details>
-            <summary>Does it need an account or internet connection?</summary>
+            <summary><span>Does it need an account or internet connection?</span></summary>
             <p>No. Boards save locally as <code>.chalk</code> or <code>.chalkboard.json</code> files. There's no server, login, or telemetry.</p>
           </details>
           <details>
-            <summary>Can I open old <code>.chalkboard.json</code> files?</summary>
+            <summary><span>Can I open old <code>.chalkboard.json</code> files?</span></summary>
             <p>Yes. Every 1.x JSON file still opens in 2.x alongside the newer ZIP-based <code>.chalk</code> format (which embeds PNG images cleanly).</p>
           </details>
           <details>
-            <summary>Flatpak, AppImage, or native Meson install?</summary>
+            <summary><span>Flatpak, AppImage, or native Meson install?</span></summary>
             <p>Use <strong>Flatpak</strong> if you want zero dependency headaches across Linux distros, <strong>.deb</strong> on Ubuntu/Debian/Mint, or <strong>build from source</strong> into <code>~/.local</code> for a direct native install. The AppImage is ~1.2 MB and reuses your system's GTK4 libraries.</p>
           </details>
           <details>
-            <summary>Does it run smoothly on big boards?</summary>
+            <summary><span>Does it run smoothly on big boards?</span></summary>
             <p>Shapes are cached as GPU textures with a spatial grid for culling. On my AMD Renoir laptop (10,000 mixed shapes, 85 Hz Wayland), Python/CPU overhead is ~1.2 ms/frame — if GTK4's default Vulkan renderer feels sluggish on your GPU, launching with <code>GSK_RENDERER=gl</code> locked it at 85 FPS.</p>
           </details>
         </div>

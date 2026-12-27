@@ -75,7 +75,7 @@
       }
     });
 
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 820px)').addEventListener('change', (e) => {
       if (e.matches) setMenuOpen(false);
     });
   }
