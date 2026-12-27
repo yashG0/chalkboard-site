@@ -237,10 +237,10 @@ code, pre, kbd { font-family: var(--font-mono); }
 .menu-toggle[aria-expanded="true"] .icon-menu { display: none; }
 .menu-toggle[aria-expanded="true"] .icon-close { display: block; }
 
-/* Hero — tight top spacing, mobile-first */
+/* Hero — centered, balanced, mobile-first */
 .hero {
-  padding-top: 22px;
-  padding-bottom: 28px;
+  padding-top: 28px;
+  padding-bottom: 34px;
   background-color: var(--bg);
 }
 
@@ -258,83 +258,105 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 .hero.bg-solid { background-image: none; }
 
-.hero-text { max-width: 660px; }
+.hero-text {
+  max-width: 720px;
+  margin-inline: auto;
+  text-align: center;
+}
 
 .hero-kicker {
-  margin: 0 0 10px;
+  margin: 0 0 12px;
   font-family: var(--font-draw);
   font-size: 0.98rem;
   line-height: 1.3;
+  letter-spacing: 0.01em;
   color: var(--accent);
 }
 
 .hero h1 {
-  margin: 0 0 14px;
+  margin: 0 0 16px;
   font-family: var(--font-display);
   font-optical-sizing: auto;
-  font-weight: 600;
-  font-size: clamp(2.05rem, 6.2vw, 3.55rem);
-  line-height: 1.07;
-  letter-spacing: -0.025em;
+  font-weight: 500;
+  font-size: clamp(2.15rem, 6vw, 3.65rem);
+  line-height: 1.11;
+  letter-spacing: -0.028em;
   text-wrap: balance;
 }
+
+.hero-br { display: none; }
 
 .underline-chalk {
   position: relative;
   display: inline-block;
+  white-space: nowrap;
 }
 
 .underline-chalk svg {
   position: absolute;
   left: -2px;
   right: -2px;
-  bottom: -5px;
+  bottom: -7px;
   width: calc(100% + 4px);
-  height: 10px;
+  height: 11px;
   color: var(--accent);
+  opacity: 0.92;
   pointer-events: none;
 }
 
 .hero-lead {
-  margin: 0 0 22px;
-  font-size: clamp(1rem, 1.8vw, 1.14rem);
+  margin: 0 auto 24px;
+  font-size: clamp(0.98rem, 1.55vw, 1.1rem);
   line-height: 1.62;
   color: var(--fg-muted);
-  max-width: 54ch;
+  max-width: 52ch;
 }
 
 .hero-actions {
   display: flex;
   flex-direction: column;
   align-items: stretch;
-  gap: 12px;
+  justify-content: center;
+  gap: 10px;
+  max-width: 340px;
+  margin-inline: auto;
 }
 
-.hero-secondary-links {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 14px 20px;
-}
-
-.btn-primary {
+.btn-primary,
+.btn-secondary {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 8px;
   min-height: 44px;
-  padding: 10px 20px;
+  padding: 0 22px;
+  border-radius: 7px;
+  font-weight: 600;
+  font-size: 0.94rem;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 140ms ease, border-color 140ms ease, color 140ms ease;
+}
+
+.btn-primary {
   background: var(--accent);
   color: var(--accent-fg);
   border: 1px solid var(--accent);
-  border-radius: 6px;
-  font-weight: 600;
-  font-size: 0.94rem;
-  text-decoration: none;
-  cursor: pointer;
-  transition: background 120ms ease;
 }
 .btn-primary:hover { background: var(--accent-hover); border-color: var(--accent-hover); }
+
+.btn-secondary {
+  background: transparent;
+  color: var(--fg);
+  border: 1px solid var(--rule-strong);
+}
+.btn-secondary:hover {
+  background: var(--bg-soft);
+  border-color: var(--fg-faint);
+}
 
 .text-link {
   font-size: 0.94rem;
@@ -347,21 +369,30 @@ code, pre, kbd { font-family: var(--font-mono); }
 .text-link:hover { text-decoration-color: var(--accent); color: var(--accent); }
 
 .hero-meta {
-  margin: 12px 0 0;
-  font-size: 0.85rem;
+  margin: 16px auto 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 4px 10px;
+  font-size: 0.84rem;
   line-height: 1.5;
   color: var(--fg-faint);
 }
+.hero-meta .meta-dot { display: none; opacity: 0.55; }
+.hero-meta > span:first-child { flex-basis: 100%; }
+.hero-meta .nowrap { white-space: nowrap; }
 .hero-meta a {
   text-decoration: underline;
   text-underline-offset: 3px;
   text-decoration-color: var(--rule-strong);
+  color: var(--fg-muted);
 }
-.hero-meta a:hover { color: var(--fg); }
+.hero-meta a:hover { color: var(--fg); text-decoration-color: var(--accent); }
 
-/* Clean borderless window screenshots (PNGs already carry native GNOME transparent shadows!) */
+/* Clean borderless window screenshots (soft shadow hugs real GTK4 rounded corners) */
 .hero-stage {
-  margin-top: 22px;
+  margin-top: 30px;
 }
 
 .window-shot {
@@ -373,21 +404,30 @@ code, pre, kbd { font-family: var(--font-mono); }
   cursor: zoom-in;
 }
 
-/* Native rounded GTK4 window PNGs — soft drop-shadow hugs rounded corners with no extra box border */
+/* Native rounded GTK4 window PNGs — soft drop-shadow + hairline rim in dark mode */
 .window-shot img {
   width: 100%;
   height: auto;
   border: 0;
   border-radius: 0;
   box-shadow: none;
-  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.22));
+  filter: drop-shadow(0 20px 44px rgba(0, 0, 0, 0.24));
+}
+
+:root[data-theme="dark"] .window-shot img {
+  filter: drop-shadow(0 0 0.7px rgba(255, 255, 255, 0.16)) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.52));
+}
+@media (prefers-color-scheme: dark) {
+  :root[data-theme="system"] .window-shot img {
+    filter: drop-shadow(0 0 0.7px rgba(255, 255, 255, 0.16)) drop-shadow(0 24px 48px rgba(0, 0, 0, 0.52));
+  }
 }
 
 .stage-bar {
-  margin-top: 4px;
+  margin-top: 10px;
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  align-items: center;
   gap: 8px;
   font-size: 0.85rem;
   color: var(--fg-muted);
@@ -844,10 +884,18 @@ kbd {
 @media (min-width: 640px) {
   .wrap, .wrap-wide { padding-inline: 28px; }
 
-  .hero { padding-top: 30px; padding-bottom: 40px; }
-  .hero-actions { flex-direction: row; align-items: center; gap: 16px 22px; }
-  .hero-stage { margin-top: 18px; }
-  .stage-bar { flex-direction: row; align-items: center; justify-content: space-between; }
+  .hero { padding-top: 34px; padding-bottom: 44px; }
+  .hero-br { display: inline; }
+  .hero-meta .meta-dot { display: inline; }
+  .hero-meta > span:first-child { flex-basis: auto; }
+  .hero-actions {
+    flex-direction: row;
+    align-items: center;
+    max-width: none;
+    gap: 12px;
+  }
+  .hero-stage { margin-top: 26px; }
+  .stage-bar { flex-direction: row; align-items: center; justify-content: space-between; padding-inline: 6px; }
 
   .section { padding-top: 32px; padding-bottom: 44px; }
 
@@ -881,6 +929,6 @@ kbd {
   }
   .menu-toggle { display: none; }
 
-  .hero { padding-top: 30px; padding-bottom: 40px; }
+  .hero { padding-top: 36px; padding-bottom: 48px; }
   .section { padding-top: 34px; padding-bottom: 50px; }
 }
