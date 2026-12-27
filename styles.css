@@ -373,13 +373,14 @@ code, pre, kbd { font-family: var(--font-mono); }
   cursor: zoom-in;
 }
 
-/* Native PNG includes ~24px transparent shadow margin — NO extra CSS border or shadow box! */
+/* Native rounded GTK4 window PNGs — soft drop-shadow hugs rounded corners with no extra box border */
 .window-shot img {
   width: 100%;
   height: auto;
   border: 0;
   border-radius: 0;
   box-shadow: none;
+  filter: drop-shadow(0 16px 32px rgba(0, 0, 0, 0.22));
 }
 
 .stage-bar {
@@ -411,6 +412,27 @@ code, pre, kbd { font-family: var(--font-mono); }
 .window-shot img.is-exported {
   border-radius: 10px;
   border: 1px solid var(--rule-strong);
+  filter: none;
+}
+
+.demo-figure {
+  margin: 0 0 28px;
+}
+
+.demo-video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  background: #141513;
+  box-shadow: 0 16px 32px rgba(0, 0, 0, 0.22);
+}
+
+.demo-caption {
+  margin-top: 8px;
+  font-family: var(--font-draw);
+  font-size: 0.9rem;
+  color: var(--fg-muted);
 }
 
 .bg-toggle {
