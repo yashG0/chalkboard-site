@@ -142,12 +142,20 @@
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightbox-img');
   const zoomBtn = document.getElementById('gallery-zoom-btn');
+  const heroZoomBtn = document.getElementById('hero-zoom-btn');
   const closeBtn = document.getElementById('lightbox-close');
 
   if (zoomBtn && lightbox && lightboxImg && galleryImg) {
     zoomBtn.addEventListener('click', () => {
       lightboxImg.src = galleryImg.src;
       lightboxImg.alt = galleryImg.alt;
+      lightbox.showModal();
+    });
+  }
+  if (heroZoomBtn && lightbox && lightboxImg && heroImg) {
+    heroZoomBtn.addEventListener('click', () => {
+      lightboxImg.src = heroImg.src;
+      lightboxImg.alt = heroImg.alt;
       lightbox.showModal();
     });
   }
@@ -173,6 +181,15 @@
       });
     });
   });
+
+  // Jump to beta tab when clicking hero "Windows & macOS beta" link
+  const betaJump = document.getElementById('beta-jump');
+  const winTab = document.getElementById('tab-windows');
+  if (betaJump && winTab) {
+    betaJump.addEventListener('click', () => {
+      winTab.click();
+    });
+  }
 
   // Copy buttons
   document.querySelectorAll('.copy-btn').forEach((btn) => {
