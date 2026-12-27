@@ -167,7 +167,7 @@
           </div>
           <p class="hero-meta">
             Stable on Linux (Wayland &amp; X11). Unsigned preview builds for Windows and macOS are up on
-            <a href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.1" target="_blank" rel="noopener noreferrer">v2.7.0-beta.1</a>.
+            <a href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.2" target="_blank" rel="noopener noreferrer">v2.7.0-beta.2</a>.
           </p>
         </div>
       </div>
@@ -333,7 +333,7 @@
     <section class="section" id="download" aria-labelledby="download-title">
       <div class="wrap">
         <h2 id="download-title">Download</h2>
-        <p class="section-intro">Stable Linux packages are on <code>v2.6.1</code>. First Windows and macOS test builds are up as a pre-release on <code>v2.7.0-beta.1</code>.</p>
+        <p class="section-intro">Stable Linux packages are on <code>v2.6.1</code>. Windows and macOS preview builds are up as a pre-release on <code>v2.7.0-beta.2</code>.</p>
 
         <div class="underline-tabs install-tabs" role="tablist" aria-label="Installation method">
           <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="inst-flatpak" id="tab-flatpak"><svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z"/><path d="M2 4.8 8 8.2l6-3.4M8 8.2v6.3"/></svg>Flatpak</button>
@@ -374,23 +374,23 @@ flatpak run me.yashgaurkar.Chalkboard</code></pre>
         </div>
 
         <div class="install-panel" id="inst-windows" role="tabpanel" aria-labelledby="tab-windows" hidden>
-          <p class="preview-banner">Unsigned preview build (<code>v2.7.0-beta.1</code>). Passes CI and an isolated-<code>PATH</code> smoke test, not yet tested interactively on a clean Windows PC. SmartScreen will warn: click <em>More info &rarr; Run anyway</em>.</p>
+          <p class="preview-banner">Unsigned preview build (<code>v2.7.0-beta.2</code>). Passes CI and an isolated-<code>PATH</code> smoke test, not yet tested interactively on a clean Windows PC. SmartScreen will warn: click <em>More info &rarr; Run anyway</em>.</p>
           <div class="code-wrap">
-            <pre><code>Chalkboard-2.6.1-Setup-x64.exe
-# or Chalkboard-2.6.1-Windows-Portable-x64.zip</code></pre>
-            <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.1/Chalkboard-2.6.1-Setup-x64.exe">Copy URL</button>
+            <pre><code>Chalkboard-2.7.0-beta.2-Setup-x64.exe
+# or Chalkboard-2.7.0-beta.2-Windows-Portable-x64.zip</code></pre>
+            <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.2/Chalkboard-2.7.0-beta.2-Setup-x64.exe">Copy URL</button>
           </div>
-          <p class="checksum">Installer SHA-256: <code>07ae46affbd447d1c5986bc79d05c470c937240786305f110bc9112e0f822f1c</code></p>
-          <p class="checksum">Portable ZIP SHA-256: <code>a16ba69923c8d5daa320b5016fdac7b54eb170daf12b78a839b5ddb5392e857d</code></p>
+          <p class="checksum">Installer SHA-256: <code>22d5ca63bed2178c91f3fb34826e33c1a97b7f9088dea78374c4b03ddf00d2db</code></p>
+          <p class="checksum">Portable ZIP SHA-256: <code>53ccc7ad36f88c9fc8157363958c3cc0b34be2bed35aa39b402cdf7fdafba8a6</code></p>
         </div>
 
         <div class="install-panel" id="inst-macos" role="tabpanel" aria-labelledby="tab-macos" hidden>
-          <p class="preview-banner">Unsigned preview build (<code>v2.7.0-beta.1</code>). Drag to Applications, then right-click &rarr; <em>Open</em>. Still requires Homebrew Python (<code>brew install python3</code>) until standalone Python bundling is done.</p>
+          <p class="preview-banner">Unsigned preview build (<code>v2.7.0-beta.2</code>). Drag to Applications, then right-click &rarr; <em>Open</em>. Still requires Homebrew Python (<code>brew install python3</code>) until standalone Python bundling is done.</p>
           <div class="code-wrap">
-            <pre><code>Chalkboard-2.6.1-macOS.dmg</code></pre>
-            <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.1/Chalkboard-2.6.1-macOS.dmg">Copy URL</button>
+            <pre><code>Chalkboard-2.7.0-beta.2-macOS.dmg</code></pre>
+            <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.2/Chalkboard-2.7.0-beta.2-macOS.dmg">Copy URL</button>
           </div>
-          <p class="checksum">SHA-256: <code>96cb0232716dd804703160d64639d045d0c4f93eb591974f206855e158d8c309</code></p>
+          <p class="checksum">SHA-256: <code>6d2fc4b7c6df60230ae747b83c2200a388143394250d73e2baa19fc1ffa74c0d</code></p>
         </div>
 
         <div class="install-panel" id="inst-source" role="tabpanel" aria-labelledby="tab-source" hidden>
@@ -408,13 +408,13 @@ chalkboard</code></pre>
         <div class="download-links">
           <a class="btn-primary" href="https://github.com/yashG0/chalkboard/releases/tag/v2.6.1" target="_blank" rel="noopener noreferrer">v2.6.1 Release (Linux)</a>
           <div class="extra-links">
-            <a class="text-link" href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.1" target="_blank" rel="noopener noreferrer">v2.7.0-beta.1 (Windows &amp; macOS)</a>
+            <a class="text-link" href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.2" target="_blank" rel="noopener noreferrer">v2.7.0-beta.2 (Windows &amp; macOS)</a>
             <a class="text-link" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Changelog</a>
           </div>
         </div>
 
         <p class="beta-notes-line">
-          <strong>Beta testers (Windows &amp; macOS):</strong> The <code>v2.7.0-beta.1</code> files are currently named <code>2.6.1</code> inside the pre-release tag (this will be fixed in the next beta build) and are unsigned.
+          <strong>Beta testers (Windows &amp; macOS):</strong> The <code>v2.7.0-beta.2</code> builds are unsigned previews.
           On Windows, click <em>More info &rarr; Run anyway</em> when SmartScreen warns.
           On macOS, right-click the app &rarr; <em>Open</em> (requires Homebrew Python for now).
           Found a problem? <a class="text-link" href="https://github.com/yashG0/chalkboard/issues" target="_blank" rel="noopener noreferrer">Report it on GitHub Issues</a>.
