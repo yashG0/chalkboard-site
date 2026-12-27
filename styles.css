@@ -717,6 +717,20 @@ kbd {
   gap: 14px 20px;
 }
 
+.beta-notes-line {
+  margin: 16px 0 0;
+  font-size: 0.86rem;
+  line-height: 1.6;
+  color: var(--fg-muted);
+  max-width: 68ch;
+}
+.beta-notes-line code {
+  font-size: 0.86em;
+  padding: 1px 5px;
+  background: var(--bg-soft);
+  border-radius: 3px;
+}
+
 /* FAQ — grid fixes inline <code> spacing bug! */
 .faq-list { border-top: 1px solid var(--rule); }
 .faq-list details { border-bottom: 1px solid var(--rule); }
