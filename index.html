@@ -80,7 +80,7 @@
         "description": "Chalkboard is a fast, offline-first native infinite whiteboard for Linux (Wayland & X11). Draw diagrams, curved arrows, sketchy shapes, and inline text with GTK4 and Libadwaita.",
         "inLanguage": "en",
         "datePublished": "2026-12-26",
-        "dateModified": "2026-12-26",
+        "dateModified": "2026-12-27",
         "isPartOf": {
           "@id": "https://chalkboard.yashgaurkar.me/#website"
         },
@@ -131,8 +131,8 @@
         },
         "featureList": [
           "Infinite pan-and-zoom canvas with adaptive grid, dots, and solid backgrounds",
-          "Geometric shapes, curved arrows with border anchoring, frames, sticky notes, and highlighter",
-          "Inline multi-line Pango-measured text with Sans, Serif, and Mono fonts",
+          "Geometric shapes (including Database cylinder), curved arrows with border anchoring, frames, sticky notes, and highlighter",
+          "Inline multi-line Pango-measured text with Draw (bundled Shantell Sans Informal), Sans, and Mono fonts",
           "Transparent stroke cutouts for line and arrow labels",
           "Single-stroke organic sketchy rendering mode",
           "Live system accent color support",
@@ -367,7 +367,7 @@
               <svg viewBox="0 0 24 24" width="22" height="22"><path d="M4 19c3-8 8-12 16-14-2 8-6 13-16 14z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
             </div>
             <h3>Text options &amp; Pango accuracy</h3>
-            <p>Pick <strong>Sans / Serif / Mono</strong>, <strong>S / M / L / XL</strong>, and <strong>Left / Center / Right</strong> alignment live while editing. Pango measures exact wrapped height — including wide letters and Devanagari/Hindi.</p>
+            <p>Pick <strong>Draw / Sans / Mono</strong> (defaulting to bundled SIL OFL <strong>Shantell Sans Informal</strong>), <strong>S / M / L / XL</strong>, and <strong>Left / Center / Right</strong> alignment live while editing. Pango measures exact wrapped height — including wide letters and Devanagari/Hindi.</p>
           </article>
 
           <article class="card">
@@ -428,7 +428,7 @@
             <h3>Tools</h3>
             <dl>
               <div><dt>Select / Rectangle / Ellipse</dt><dd><kbd>V</kbd> <kbd>R</kbd> <kbd>O</kbd></dd></div>
-              <div><dt>Diamond / Line / Arrow</dt><dd><kbd>D</kbd> <kbd>L</kbd> <kbd>A</kbd></dd></div>
+              <div><dt>Diamond / Database / Line / Arrow</dt><dd><kbd>D</kbd> <kbd>B</kbd> <kbd>L</kbd> <kbd>A</kbd></dd></div>
               <div><dt>Pen / Highlighter / Text</dt><dd><kbd>P</kbd> <kbd>H</kbd> <kbd>T</kbd></dd></div>
               <div><dt>Frame / Note / Eraser / Lock</dt><dd><kbd>F</kbd> <kbd>N</kbd> <kbd>X</kbd> <kbd>Q</kbd></dd></div>
             </dl>
@@ -471,36 +471,57 @@
             <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="inst-flatpak" id="tab-flatpak">Flatpak</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-deb" id="tab-deb">.deb (Ubuntu/Debian)</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-appimage" id="tab-appimage">AppImage</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-windows" id="tab-windows">Windows (Preview)</button>
+            <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-macos" id="tab-macos">macOS (Preview)</button>
             <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-source" id="tab-source">Build from Source</button>
           </div>
 
           <div class="install-panel" id="inst-flatpak" role="tabpanel" aria-labelledby="tab-flatpak">
-            <p class="panel-note"><strong>Recommended.</strong> Self-contained sandboxed package using the GNOME 51 runtime.</p>
+            <p class="panel-note"><strong>Recommended for Linux.</strong> Self-contained sandboxed package using the GNOME 51 runtime (<code>v2.6.1</code>).</p>
             <div class="code-wrap">
               <pre><code>flatpak install --user Chalkboard-2.6.1-x86_64.flatpak
 flatpak run me.yashgaurkar.Chalkboard</code></pre>
               <button type="button" class="copy-btn" data-copy="flatpak install --user Chalkboard-2.6.1-x86_64.flatpak&#10;flatpak run me.yashgaurkar.Chalkboard">Copy</button>
             </div>
-            <p class="checksum">SHA-256: <code>a535a64f13bdcf35c74e860c22552b16fec4738326ddcf75feb9e0545e36956c</code></p>
+            <p class="checksum">SHA-256: <code>68e47a19d990d25cd4fe1f09a826507edec9bbdcede6e9893f1d056ed2721665</code></p>
           </div>
 
           <div class="install-panel" id="inst-deb" role="tabpanel" aria-labelledby="tab-deb" hidden>
-            <p class="panel-note">For Ubuntu, Debian, and Linux Mint. Automatically installs GTK4, Libadwaita, PyGObject, and Pycairo dependencies.</p>
+            <p class="panel-note">For Ubuntu, Debian, and Linux Mint (<code>v2.6.1</code>). Automatically installs GTK4, Libadwaita, PyGObject, and Pycairo dependencies.</p>
             <div class="code-wrap">
               <pre><code>sudo apt install ./chalkboard_2.6.1_all.deb</code></pre>
               <button type="button" class="copy-btn" data-copy="sudo apt install ./chalkboard_2.6.1_all.deb">Copy</button>
             </div>
-            <p class="checksum">SHA-256: <code>547ccaeee038c9f97bce9d6dfb54d0eb1171b6b4c44f6ab1571ac9130cfbfe9e</code></p>
+            <p class="checksum">SHA-256: <code>eaaea12f35f7108608db635fae2880eb9e95e4cab044d702d65d7c68a62cdb2d</code></p>
           </div>
 
           <div class="install-panel" id="inst-appimage" role="tabpanel" aria-labelledby="tab-appimage" hidden>
-            <p class="panel-note">Lightweight AppImage (~1 MB). Uses your host system's Python 3, GTK4, Libadwaita, Cairo, and Pango libraries.</p>
+            <p class="panel-note">Lightweight AppImage (~1.2 MB, <code>v2.6.1</code>). Uses your host system's Python 3, GTK4, Libadwaita, Cairo, and Pango libraries.</p>
             <div class="code-wrap">
               <pre><code>chmod +x Chalkboard-2.6.1-x86_64.AppImage
 ./Chalkboard-2.6.1-x86_64.AppImage</code></pre>
               <button type="button" class="copy-btn" data-copy="chmod +x Chalkboard-2.6.1-x86_64.AppImage&#10;./Chalkboard-2.6.1-x86_64.AppImage">Copy</button>
             </div>
-            <p class="checksum">SHA-256: <code>6da7d9e6c3c47f83146b9cd657531535c85342284363f52e2cdbb1403ab823d1</code></p>
+            <p class="checksum">SHA-256: <code>0e127ba3c88f370a760f1cecf3387f5165543742d4072d7b94a18e3f9a41082d</code></p>
+          </div>
+
+          <div class="install-panel" id="inst-windows" role="tabpanel" aria-labelledby="tab-windows" hidden>
+            <p class="panel-note"><strong>Pre-release preview (<code>v2.7.0-beta.1</code>, unsigned).</strong> SmartScreen will warn — click <em>More info &rarr; Run anyway</em>. Includes Python, GTK4, Libadwaita, and the bundled Draw font. Portable ZIP also available on the release page.</p>
+            <div class="code-wrap">
+              <pre><code>Chalkboard-2.6.1-Setup-x64.exe</code></pre>
+              <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.1/Chalkboard-2.6.1-Setup-x64.exe">Copy URL</button>
+            </div>
+            <p class="checksum">Installer SHA-256: <code>07ae46affbd447d1c5986bc79d05c470c937240786305f110bc9112e0f822f1c</code></p>
+            <p class="checksum">Portable ZIP SHA-256: <code>a16ba69923c8d5daa320b5016fdac7b54eb170daf12b78a839b5ddb5392e857d</code></p>
+          </div>
+
+          <div class="install-panel" id="inst-macos" role="tabpanel" aria-labelledby="tab-macos" hidden>
+            <p class="panel-note"><strong>Pre-release preview (<code>v2.7.0-beta.1</code>, unsigned).</strong> Drag <strong>Chalkboard.app</strong> to Applications, then right-click &rarr; <em>Open</em>. Currently requires Homebrew Python (<code>brew install python3</code>) until standalone Python bundling is completed.</p>
+            <div class="code-wrap">
+              <pre><code>Chalkboard-2.6.1-macOS.dmg</code></pre>
+              <button type="button" class="copy-btn" data-copy="https://github.com/yashG0/chalkboard/releases/download/v2.7.0-beta.1/Chalkboard-2.6.1-macOS.dmg">Copy URL</button>
+            </div>
+            <p class="checksum">SHA-256: <code>96cb0232716dd804703160d64639d045d0c4f93eb591974f206855e158d8c309</code></p>
           </div>
 
           <div class="install-panel" id="inst-source" role="tabpanel" aria-labelledby="tab-source" hidden>
@@ -516,8 +537,9 @@ meson compile -C builddir &amp;&amp; meson install -C builddir
           </div>
 
           <div class="install-footer">
-            <a class="btn btn-primary" href="https://github.com/yashG0/chalkboard/releases" target="_blank" rel="noopener noreferrer">Download from GitHub Releases</a>
-            <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Read v2.6.1 Release Notes</a>
+            <a class="btn btn-primary" href="https://github.com/yashG0/chalkboard/releases/tag/v2.6.1" target="_blank" rel="noopener noreferrer">Download v2.6.1 (Linux)</a>
+            <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard/releases/tag/v2.7.0-beta.1" target="_blank" rel="noopener noreferrer">Windows &amp; macOS Preview (v2.7.0-beta.1)</a>
+            <a class="btn btn-secondary" href="https://github.com/yashG0/chalkboard/blob/main/RELEASE_NOTES.md" target="_blank" rel="noopener noreferrer">Release Notes</a>
           </div>
         </div>
       </div>
