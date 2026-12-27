@@ -100,7 +100,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" href="assets/fonts/Shantell_Sans-Informal_Regular.ttf" as="font" type="font/ttf" crossorigin>
-  <link rel="stylesheet" href="styles.css?v=3.2">
+  <link rel="stylesheet" href="styles.css?v=3.3">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -183,7 +183,13 @@
           >
         </button>
         <div class="wrap stage-bar" style="padding-inline: 18px;">
-          <span class="stage-caption">Follows your desktop theme and accent color. Click image to zoom.</span>
+          <span class="stage-caption">
+            <svg class="doodle-arrow" viewBox="0 0 28 20" fill="none" aria-hidden="true">
+              <path d="M2 16C10 15 16 11 19 3" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+              <path d="M13 6l6-3 3 6" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            real GTK4 window on Wayland — click to zoom
+          </span>
           <div class="bg-toggle hero-bg-toggle" role="group" aria-label="Backdrop style">
             <span class="label">Backdrop:</span>
             <button type="button" class="chip" data-bg="grid">Grid</button>
@@ -257,6 +263,7 @@
         <div class="underline-tabs gallery-tabs" role="tablist" aria-label="Application screenshots">
           <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="gallery-panel" id="tab-dark" data-shot="assets/canvas-dark.png?v=2.3.0" data-caption="Dark mode with rounded shapes, frame, arrow label cutout, and floating toolbar.">Dark mode</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-light" data-shot="assets/canvas-light.png?v=2.3.0" data-caption="Light mode with matching adaptive strokes and translucent toolbar.">Light mode</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-board" data-shot="assets/showcase-dark.png" data-shot-light="assets/showcase-light.png" data-exported="true" data-caption="Exported directly from Chalkboard: Draw font, Database cylinder, parallel tldraw-style arrows, auto-adaptive light &amp; dark ink.">Example export</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-inspector" data-shot="assets/inspector-light.png?v=2.3.0" data-caption="Collapsible Style Inspector dragged to the side in light mode.">Inspector</button>
           <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="gallery-panel" id="tab-about" data-shot="assets/about-dark.png?v=2.3.1" data-caption="Native Libadwaita About dialog.">About</button>
         </div>
@@ -308,12 +315,12 @@
         <p class="section-intro">Stable Linux packages are on <code>v2.6.1</code>. First Windows and macOS test builds are up as a pre-release on <code>v2.7.0-beta.1</code>.</p>
 
         <div class="underline-tabs install-tabs" role="tablist" aria-label="Installation method">
-          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="inst-flatpak" id="tab-flatpak">Flatpak</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-deb" id="tab-deb">.deb</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-appimage" id="tab-appimage">AppImage</button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-windows" id="tab-windows">Windows<span class="tab-beta">beta</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-macos" id="tab-macos">macOS<span class="tab-beta">beta</span></button>
-          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-source" id="tab-source">Source</button>
+          <button type="button" class="tab-btn is-active" role="tab" aria-selected="true" aria-controls="inst-flatpak" id="tab-flatpak"><svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" aria-hidden="true"><path d="M8 1.5 14 4.8v6.4L8 14.5 2 11.2V4.8z"/><path d="M2 4.8 8 8.2l6-3.4M8 8.2v6.3"/></svg>Flatpak</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-deb" id="tab-deb"><svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" aria-hidden="true"><circle cx="8" cy="8" r="6"/><circle cx="8" cy="8" r="2.2"/></svg>.deb</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-appimage" id="tab-appimage"><svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.2" y="2.2" width="11.6" height="11.6" rx="2"/><path d="M5.5 8.5 8 11l2.5-2.5M8 5v6"/></svg>AppImage</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-windows" id="tab-windows"><svg class="tab-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M1.5 2.7 7.4 1.9v5.6H1.5zm6.6-.9L14.5 1v6.5H8.1zM1.5 8.4h5.9v5.7l-5.9-.8zm6.6 0h6.4V15l-6.4-.9z"/></svg>Windows<span class="tab-beta">beta</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-macos" id="tab-macos"><svg class="tab-ico" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.6 8.5c0-1.6 1.3-2.4 1.4-2.5-.8-1.1-2-1.3-2.4-1.3-1-.1-2 .6-2.5.6s-1.3-.6-2.2-.6c-1.1 0-2.2.7-2.8 1.7-1.2 2-.3 5 .8 6.6.6.8 1.2 1.7 2.1 1.7.8 0 1.2-.5 2.2-.5s1.3.5 2.2.5c.9 0 1.5-.8 2.1-1.6.7-.9.9-1.8.9-1.9 0 0-1.8-.7-1.8-2.7zM9.9 3.6c.5-.6.8-1.4.7-2.2-.7 0-1.5.5-2 1-.4.5-.8 1.3-.7 2.1.8.1 1.6-.4 2-.9z"/></svg>macOS<span class="tab-beta">beta</span></button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" aria-controls="inst-source" id="tab-source"><svg class="tab-ico" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5.5 4.5-3.5 3.5 3.5 3.5M10.5 4.5 14 8l-3.5 3.5M9 2.5l-2 11"/></svg>Source</button>
         </div>
 
         <div class="install-panel" id="inst-flatpak" role="tabpanel" aria-labelledby="tab-flatpak">
@@ -431,6 +438,6 @@ chalkboard</code></pre>
     <img id="lightbox-img" src="assets/canvas-dark.png?v=2.3.0" alt="" width="1290" height="810" loading="lazy">
   </dialog>
 
-  <script src="script.js?v=3.0" defer></script>
+  <script src="script.js?v=3.3" defer></script>
 </body>
 </html>

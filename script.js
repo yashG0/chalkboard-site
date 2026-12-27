@@ -24,6 +24,11 @@
       const isDark = effectiveDark(safe);
       heroImg.src = isDark ? heroImg.dataset.dark : heroImg.dataset.light;
     }
+    const activeTab = document.querySelector('.gallery-tabs .tab-btn.is-active');
+    const gImg = document.getElementById('gallery-img');
+    if (activeTab && gImg && activeTab.dataset.shotLight) {
+      gImg.src = effectiveDark(safe) ? activeTab.dataset.shot : activeTab.dataset.shotLight;
+    }
   }
 
   themeButtons.forEach((btn) => {
@@ -130,8 +135,10 @@
         galleryPanel.setAttribute('aria-labelledby', btn.id);
       }
       if (galleryImg) {
-        galleryImg.src = btn.dataset.shot;
+        const useLight = !effectiveDark(root.getAttribute('data-theme') || 'system');
+        galleryImg.src = (useLight && btn.dataset.shotLight) ? btn.dataset.shotLight : btn.dataset.shot;
         galleryImg.alt = btn.dataset.caption;
+        galleryImg.classList.toggle('is-exported', btn.dataset.exported === 'true');
       }
       if (galleryCaption) {
         galleryCaption.textContent = btn.dataset.caption;

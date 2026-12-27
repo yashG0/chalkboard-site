@@ -393,9 +393,24 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 
 .stage-caption {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
   font-family: var(--font-draw);
   font-size: 0.9rem;
   color: var(--fg-muted);
+}
+
+.doodle-arrow {
+  width: 24px;
+  height: 18px;
+  color: var(--accent);
+  flex: 0 0 auto;
+}
+
+.window-shot img.is-exported {
+  border-radius: 10px;
+  border: 1px solid var(--rule-strong);
 }
 
 .bg-toggle {
@@ -525,6 +540,9 @@ code, pre, kbd { font-family: var(--font-mono); }
 .underline-tabs button {
   position: relative;
   flex: 0 0 auto;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   min-height: 42px;
   padding: 8px 2px 10px;
   border: 0;
@@ -534,6 +552,17 @@ code, pre, kbd { font-family: var(--font-mono); }
   white-space: nowrap;
   color: var(--fg-muted);
   cursor: pointer;
+}
+
+.tab-ico {
+  width: 14px;
+  height: 14px;
+  opacity: 0.78;
+  flex: 0 0 auto;
+}
+.underline-tabs button.is-active .tab-ico {
+  opacity: 1;
+  color: var(--accent);
 }
 .underline-tabs button:hover { color: var(--fg); }
 .underline-tabs button.is-active {
