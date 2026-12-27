@@ -660,14 +660,16 @@ kbd {
   background: var(--code-bg);
   color: var(--code-fg);
   border-radius: 6px;
-  padding: 14px 72px 14px 14px;
-  overflow-x: auto;
+  overflow: hidden;
 }
 
 .code-wrap pre {
   margin: 0;
+  padding: 14px 76px 14px 14px;
   font-size: 0.84rem;
   line-height: 1.55;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .code-wrap code {
@@ -681,16 +683,17 @@ kbd {
   position: absolute;
   top: 10px;
   right: 10px;
+  z-index: 2;
   min-height: 28px;
   padding: 3px 10px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 4px;
-  background: transparent;
+  background: var(--code-bg);
   color: var(--code-fg);
   font-size: 0.77rem;
   cursor: pointer;
 }
-.copy-btn:hover { background: rgba(255, 255, 255, 0.1); }
+.copy-btn:hover { background: #2c2e28; }
 
 .checksum {
   margin: 9px 0 0;
