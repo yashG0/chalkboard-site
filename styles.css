@@ -92,7 +92,7 @@ html {
   background: var(--bg);
   color: var(--fg);
   scroll-behavior: smooth;
-  scroll-padding-top: calc(var(--header-h) + 12px);
+  scroll-padding-top: calc(var(--header-h) - 10px);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -429,7 +429,8 @@ code, pre, kbd { font-family: var(--font-mono); }
 
 /* Sections */
 .section {
-  padding-block: 36px;
+  padding-top: 28px;
+  padding-bottom: 36px;
   border-top: 1px solid var(--rule);
 }
 
@@ -780,7 +781,7 @@ kbd {
   .hero-stage { margin-top: 18px; }
   .stage-bar { flex-direction: row; align-items: center; justify-content: space-between; }
 
-  .section { padding-block: 48px; }
+  .section { padding-top: 32px; padding-bottom: 44px; }
 
   .ledger li {
     grid-template-columns: 210px 1fr;
@@ -812,6 +813,6 @@ kbd {
   }
   .menu-toggle { display: none; }
 
-  .hero { padding-top: 36px; padding-bottom: 48px; }
-  .section { padding-block: 56px; }
+  .hero { padding-top: 30px; padding-bottom: 40px; }
+  .section { padding-top: 34px; padding-bottom: 50px; }
 }
