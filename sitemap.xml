@@ -3,28 +3,28 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://chalkboard.yashgaurkar.me/</loc>
-    <lastmod>2026-12-27</lastmod>
+    <lastmod>2026-12-28</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-dark.png</image:loc>
-      <image:title>Chalkboard 2.3.0 dark theme</image:title>
-      <image:caption>Chalkboard 2.3.0 infinite whiteboard in dark mode with rounded shapes, frame, labeled arrow, and floating icon dock.</image:caption>
+      <image:title>Chalkboard 2.6.2 dark theme</image:title>
+      <image:caption>Chalkboard 2.6.2 infinite whiteboard in dark mode with frame, shapes, Database cylinder, labeled arrows, and sticky note.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-light.png</image:loc>
-      <image:title>Chalkboard 2.3.0 light theme</image:title>
-      <image:caption>Chalkboard 2.3.0 infinite whiteboard in light mode with rounded shapes, frame, labeled arrow, and floating icon dock.</image:caption>
+      <image:title>Chalkboard 2.6.2 light theme</image:title>
+      <image:caption>Chalkboard 2.6.2 infinite whiteboard in light mode with adaptive ink and floating toolbar.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-light.png</image:loc>
-      <image:title>Chalkboard repositionable Style Inspector</image:title>
-      <image:caption>Repositionable and collapsible Style Inspector panel in light mode.</image:caption>
+      <image:title>Chalkboard collapsible Style Inspector</image:title>
+      <image:caption>Collapsible Style Inspector panel editing stroke, font, and size in light mode.</image:caption>
     </image:image>
     <image:image>
       <image:loc>https://chalkboard.yashgaurkar.me/assets/about-dark.png</image:loc>
-      <image:title>About Chalkboard 2.3.0</image:title>
-      <image:caption>About Chalkboard 2.3.0 native dialog on Linux.</image:caption>
+      <image:title>About Chalkboard 2.6.2</image:title>
+      <image:caption>About Chalkboard 2.6.2 native Libadwaita dialog on Linux.</image:caption>
     </image:image>
   </url>
 </urlset>

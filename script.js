@@ -102,12 +102,42 @@
     });
   });
 
+  const a11yStatus = document.getElementById('a11y-status');
+  function announce(message) {
+    if (!a11yStatus) return;
+    a11yStatus.textContent = '';
+    requestAnimationFrame(() => { a11yStatus.textContent = message; });
+  }
+
+  function bindTablistKeyboard(tablist) {
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    tabs.forEach((tab, idx) => {
+      tab.addEventListener('keydown', (e) => {
+        let targetIdx = null;
+        if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
+        else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
+        else if (e.key === 'Home') targetIdx = 0;
+        else if (e.key === 'End') targetIdx = tabs.length - 1;
+        if (targetIdx !== null) {
+          e.preventDefault();
+          tabs[targetIdx].focus();
+          tabs[targetIdx].click();
+        }
+      });
+    });
+  }
+
+  document.querySelectorAll('[role="tablist"]').forEach(bindTablistKeyboard);
+
   // Hero canvas background preview toggle (mirrors Chalkboard's own Preferences)
   const heroSurface = document.getElementById('hero-surface');
   document.querySelectorAll('.hero-bg-toggle .chip').forEach((chip) => {
     chip.addEventListener('click', () => {
-      document.querySelectorAll('.hero-bg-toggle .chip').forEach((c) => c.classList.remove('is-active'));
-      chip.classList.add('is-active');
+      document.querySelectorAll('.hero-bg-toggle .chip').forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
       if (heroSurface) {
         heroSurface.classList.remove('bg-grid', 'bg-dots', 'bg-solid');
         heroSurface.classList.add(`bg-${chip.dataset.bg}`);
@@ -126,11 +156,11 @@
     }
     btn.addEventListener('click', () => {
       document.querySelectorAll('.gallery-tabs .tab-btn').forEach((b) => {
-        b.classList.remove('is-active');
-        b.setAttribute('aria-selected', 'false');
+        const active = b === btn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
       });
-      btn.classList.add('is-active');
-      btn.setAttribute('aria-selected', 'true');
       if (galleryPanel && btn.id) {
         galleryPanel.setAttribute('aria-labelledby', btn.id);
       }
@@ -183,6 +213,7 @@
         const active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-selected', String(active));
+        b.setAttribute('tabindex', active ? '0' : '-1');
         const panel = document.getElementById(b.getAttribute('aria-controls'));
         if (panel) panel.hidden = !active;
       });
@@ -203,10 +234,15 @@
   keyOsBtns.forEach((chip) => {
     chip.addEventListener('click', () => {
       const os = chip.dataset.keyOs === 'mac' ? 'mac' : 'win';
-      keyOsBtns.forEach((c) => c.classList.toggle('is-active', c === chip));
+      keyOsBtns.forEach((c) => {
+        const active = c === chip;
+        c.classList.toggle('is-active', active);
+        c.setAttribute('aria-pressed', String(active));
+      });
       document.querySelectorAll('#shortcuts kbd[data-win][data-mac]').forEach((k) => {
         k.textContent = os === 'mac' ? k.dataset.mac : k.dataset.win;
       });
+      announce(os === 'mac' ? 'Showing macOS Command shortcuts' : 'Showing Linux and Windows Ctrl shortcuts');
     });
   });
 
@@ -218,6 +254,7 @@
         await navigator.clipboard.writeText(text);
         const orig = btn.textContent;
         btn.textContent = 'Copied!';
+        announce('Copied to clipboard');
         setTimeout(() => { btn.textContent = orig; }, 1600);
       } catch (_) {
         btn.textContent = 'Select & copy';

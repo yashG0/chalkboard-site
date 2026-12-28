@@ -15,7 +15,7 @@
   --surface: #fcfbf8;
   --fg: #1a1916;
   --fg-muted: #57534a;
-  --fg-faint: #787368;
+  --fg-faint: #666157;
   --rule: #ddd8cc;
   --rule-strong: #c5beb0;
   --accent: #216650;
@@ -45,7 +45,7 @@
     --surface: #1e201c;
     --fg: #eeece4;
     --fg-muted: #a6a399;
-    --fg-faint: #7f7c73;
+    --fg-faint: #928f85;
     --rule: #2a2c27;
     --rule-strong: #3e413a;
     --accent: #5ab893;
@@ -68,7 +68,7 @@
   --surface: #1e201c;
   --fg: #eeece4;
   --fg-muted: #a6a399;
-  --fg-faint: #7f7c73;
+  --fg-faint: #928f85;
   --rule: #2a2c27;
   --rule-strong: #3e413a;
   --accent: #5ab893;
@@ -488,7 +488,7 @@ code, pre, kbd { font-family: var(--font-mono); }
 }
 
 .bg-toggle button {
-  min-height: 30px;
+  min-height: 36px;
   padding: 2px 10px;
   border: 1px solid transparent;
   border-radius: 4px;
@@ -751,19 +751,31 @@ kbd {
 
 .copy-btn {
   position: absolute;
-  top: 10px;
-  right: 10px;
+  top: 9px;
+  right: 9px;
   z-index: 2;
-  min-height: 28px;
-  padding: 3px 10px;
+  min-height: 34px;
+  padding: 4px 11px;
   border: 1px solid rgba(255, 255, 255, 0.24);
   border-radius: 4px;
   background: var(--code-bg);
   color: var(--code-fg);
-  font-size: 0.77rem;
+  font-size: 0.78rem;
   cursor: pointer;
 }
 .copy-btn:hover { background: #2c2e28; }
+
+.panel-dl-row {
+  margin-top: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 8px 18px;
+}
+
+.panel-dl-row .checksum-details {
+  margin-top: 0;
+}
 
 .tab-divider {
   flex: 0 0 auto;
@@ -969,6 +981,8 @@ kbd {
   .underline-tabs { flex-wrap: wrap; overflow-x: visible; }
   .keys-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 40px; }
 
+  .bg-toggle button { min-height: 30px; }
+  .copy-btn { min-height: 28px; padding: 3px 10px; top: 10px; right: 10px; }
   .download-links { flex-direction: row; align-items: center; gap: 14px 24px; }
   .footer-inner { flex-direction: row; align-items: center; justify-content: space-between; }
 }
@@ -992,4 +1006,12 @@ kbd {
 
   .hero { padding-top: 36px; padding-bottom: 48px; }
   .section { padding-top: 34px; padding-bottom: 50px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
 }
