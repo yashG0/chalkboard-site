@@ -198,6 +198,18 @@
     });
   }
 
+  // Shortcut modifier toggle (Linux/Windows Ctrl vs macOS ⌘)
+  const keyOsBtns = document.querySelectorAll('.key-os-toggle .chip');
+  keyOsBtns.forEach((chip) => {
+    chip.addEventListener('click', () => {
+      const os = chip.dataset.keyOs === 'mac' ? 'mac' : 'win';
+      keyOsBtns.forEach((c) => c.classList.toggle('is-active', c === chip));
+      document.querySelectorAll('#shortcuts kbd[data-win][data-mac]').forEach((k) => {
+        k.textContent = os === 'mac' ? k.dataset.mac : k.dataset.win;
+      });
+    });
+  });
+
   // Copy buttons
   document.querySelectorAll('.copy-btn').forEach((btn) => {
     btn.addEventListener('click', async () => {
