@@ -101,8 +101,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" href="assets/fonts/Shantell_Sans-Informal_Regular.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="assets/hero-drag-poster.png?v=2.6.4" as="image">
-  <link rel="stylesheet" href="styles.css?v=4.5">
+  <link rel="preload" href="assets/hero-drag-poster.png?v=2.6.5" as="image">
+  <link rel="stylesheet" href="styles.css?v=4.6">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -150,18 +150,19 @@
   <main id="main">
     <!-- 1. Hero -->
     <section class="hero" aria-labelledby="hero-title">
-      <div class="container">
-        <p class="eyebrow">Python &middot; GTK4 &middot; Libadwaita</p>
-        <h1 id="hero-title">Draw your system.<br>Move things.<br>The arrows keep up.</h1>
-        <p class="lead">An offline desktop whiteboard that saves plain <code>.chalk</code> files in whatever folder you pick.</p>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <h1 id="hero-title">Draw your system.<br>Move things.<br>The arrows keep up.</h1>
+          <p class="lead">An offline desktop whiteboard that saves plain <code>.chalk</code> files in whatever folder you pick.</p>
 
-        <div class="hero-actions">
-          <a class="btn-primary" href="#download">Download v2.6.5</a>
-          <p class="hero-meta">
-            <span>Linux stable</span>
-            <span>Windows &amp; macOS beta</span>
-            <span>GPL-3.0</span>
-          </p>
+          <div class="hero-actions">
+            <a class="btn-primary" href="#download">Download v2.6.5</a>
+            <p class="hero-meta">
+              <span>Linux stable</span>
+              <span>Windows &amp; macOS beta</span>
+              <span>GPL-3.0</span>
+            </p>
+          </div>
         </div>
 
         <figure class="media-frame hero-media">
@@ -175,14 +176,14 @@
               preload="metadata"
               width="1240"
               height="760"
-              poster="assets/hero-drag-poster.png?v=2.6.4"
-              aria-label="Chalkboard v2.6.4 recording showing the API Server rectangle being dragged while arrows to Web Client, Database, and Redis Cache stay attached"
+              poster="assets/hero-drag-poster.png?v=2.6.5"
+              aria-label="Chalkboard v2.6.5 recording showing the API Server rectangle being dragged while bound arrows with arrowheads to Web Client, Database, and Redis Cache stay attached"
             >
-              <source src="assets/hero-drag.mp4?v=2.6.4" type="video/mp4">
+              <source src="assets/hero-drag.mp4?v=2.6.5" type="video/mp4">
             </video>
           </div>
           <figcaption class="caption-row">
-            <span class="caption">Recorded directly from Chalkboard v2.6.4 on Linux (Wayland) — 5.5s muted loop, dragging a connected node.</span>
+            <span class="caption">Recorded from Chalkboard v2.6.5 on Linux (Wayland) — 5.5s muted loop.</span>
             <button type="button" class="clip-toggle" aria-pressed="false" aria-label="Pause hero recording">Pause</button>
           </figcaption>
         </figure>
@@ -197,19 +198,19 @@
         <div class="feature-list">
           <article class="feature-row">
             <figure class="media-frame feature-media">
-              <div class="clip-box">
+              <div class="clip-box" style="aspect-ratio: 760 / 380;">
                 <video
                   class="app-clip"
                   muted
                   loop
                   playsinline
                   preload="none"
-                  width="1240"
-                  height="760"
-                  poster="assets/feat-arrows-poster.png?v=2.6.4"
+                  width="760"
+                  height="380"
+                  poster="assets/feat-arrows-poster.png?v=2.6.5"
                   aria-label="Chalkboard recording showing an arrow drawn between Gateway and Worker boxes and curved with its midpoint handle"
                 >
-                  <source src="assets/feat-arrows.mp4?v=2.6.4" type="video/mp4">
+                  <source src="assets/feat-arrows.mp4?v=2.6.5" type="video/mp4">
                 </video>
               </div>
               <figcaption class="caption-row">
@@ -225,19 +226,19 @@
 
           <article class="feature-row">
             <figure class="media-frame feature-media">
-              <div class="clip-box">
+              <div class="clip-box" style="aspect-ratio: 640 / 340;">
                 <video
                   class="app-clip"
                   muted
                   loop
                   playsinline
                   preload="none"
-                  width="1240"
-                  height="760"
-                  poster="assets/feat-text-poster.png?v=2.6.4"
+                  width="640"
+                  height="340"
+                  poster="assets/feat-text-poster.png?v=2.6.5"
                   aria-label="Chalkboard recording showing inline text wrapping inside a rectangle with Latin and Devanagari script"
                 >
-                  <source src="assets/feat-text.mp4?v=2.6.4" type="video/mp4">
+                  <source src="assets/feat-text.mp4?v=2.6.5" type="video/mp4">
                 </video>
               </div>
               <figcaption class="caption-row">
@@ -253,19 +254,19 @@
 
           <article class="feature-row">
             <figure class="media-frame feature-media">
-              <div class="clip-box">
+              <div class="clip-box" style="aspect-ratio: 760 / 440;">
                 <video
                   class="app-clip"
                   muted
                   loop
                   playsinline
                   preload="none"
-                  width="1240"
-                  height="760"
-                  poster="assets/feat-export-poster.png?v=2.6.4"
+                  width="760"
+                  height="440"
+                  poster="assets/feat-export-poster.png?v=2.6.5"
                   aria-label="Chalkboard recording showing the Export Board dialog with PNG format, scale, and transparent background toggle"
                 >
-                  <source src="assets/feat-export.mp4?v=2.6.4" type="video/mp4">
+                  <source src="assets/feat-export.mp4?v=2.6.5" type="video/mp4">
                 </video>
               </div>
               <figcaption class="caption-row">
@@ -333,9 +334,9 @@
 flatpak run me.yashgaurkar.Chalkboard</code></pre>
             <button type="button" class="copy-btn" data-copy="flatpak install --user Chalkboard-2.6.5-x86_64.flatpak&#10;flatpak run me.yashgaurkar.Chalkboard">Copy</button>
           </div>
-          <details class="disclosure disclosure-compact">
+          <details class="disclosure-plain">
             <summary>If the install fails</summary>
-            <div class="disclosure-body">
+            <div class="disclosure-plain-body">
               <p class="caption">The bundle includes a <code>flathub</code> repo reference for the GNOME 51 runtime. If your system cannot add it automatically, run:</p>
               <div class="code-wrap">
                 <pre><code>flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
@@ -415,16 +416,18 @@ chalkboard</code></pre>
           </div>
         </details>
 
-        <details class="disclosure checksums-box">
+        <details class="disclosure-plain checksums-box">
           <summary>SHA-256 checksums</summary>
-          <dl class="checksum-list">
-            <div><dt>Chalkboard-2.6.5-x86_64.flatpak</dt><dd><code>8953d5ffebada10e074f9c5b4446a0bfcaebecd0705d5eff93d797120d934cae</code></dd></div>
-            <div><dt>chalkboard_2.6.5_all.deb</dt><dd><code>29f83ed2eb67e3f43f4815fef410271ed08d7b61d0ba611df100b465d5ba6c70</code></dd></div>
-            <div><dt>Chalkboard-2.6.5-x86_64.AppImage</dt><dd><code>330cf170454fd3da4a57f97ff7b6b31dd13a33f10f40664e1329f21c61d9a63b</code></dd></div>
-            <div><dt>Chalkboard-2.7.0-beta.5-Setup-x64.exe</dt><dd><code>c57a527401e713b331fd6b674d3eb70a07629a6d9e61ef5b3b5196b4d7a499bf</code></dd></div>
-            <div><dt>Chalkboard-2.7.0-beta.5-Windows-Portable-x64.zip</dt><dd><code>c741c5ef2e4fcb6b7734ab00b750efeab088f953c2fe81d038a3ee0a7418756c</code></dd></div>
-            <div><dt>Chalkboard-2.7.0-beta.5-macOS.dmg</dt><dd><code>8460382307e00616b77c0a7b800d2a4cf2618d5440ed8b43d257ecadaa87e81c</code></dd></div>
-          </dl>
+          <div class="disclosure-plain-body">
+            <dl class="checksum-list">
+              <div><dt>Chalkboard-2.6.5-x86_64.flatpak</dt><dd><code>8953d5ffebada10e074f9c5b4446a0bfcaebecd0705d5eff93d797120d934cae</code></dd></div>
+              <div><dt>chalkboard_2.6.5_all.deb</dt><dd><code>29f83ed2eb67e3f43f4815fef410271ed08d7b61d0ba611df100b465d5ba6c70</code></dd></div>
+              <div><dt>Chalkboard-2.6.5-x86_64.AppImage</dt><dd><code>330cf170454fd3da4a57f97ff7b6b31dd13a33f10f40664e1329f21c61d9a63b</code></dd></div>
+              <div><dt>Chalkboard-2.7.0-beta.5-Setup-x64.exe</dt><dd><code>c57a527401e713b331fd6b674d3eb70a07629a6d9e61ef5b3b5196b4d7a499bf</code></dd></div>
+              <div><dt>Chalkboard-2.7.0-beta.5-Windows-Portable-x64.zip</dt><dd><code>c741c5ef2e4fcb6b7734ab00b750efeab088f953c2fe81d038a3ee0a7418756c</code></dd></div>
+              <div><dt>Chalkboard-2.7.0-beta.5-macOS.dmg</dt><dd><code>8460382307e00616b77c0a7b800d2a4cf2618d5440ed8b43d257ecadaa87e81c</code></dd></div>
+            </dl>
+          </div>
         </details>
 
         <p class="dl-footer">
