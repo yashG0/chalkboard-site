@@ -2,13 +2,13 @@
   "id": "/",
   "name": "Chalkboard",
   "short_name": "Chalkboard",
-  "description": "Fast, offline-first native infinite whiteboard for Linux.",
+  "description": "Offline desktop whiteboard built with Python, GTK4, and Libadwaita.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#141513",
-  "theme_color": "#26735a",
+  "background_color": "#161718",
+  "theme_color": "#f59e0b",
   "categories": ["graphics", "productivity", "utilities"],
   "icons": [
     {

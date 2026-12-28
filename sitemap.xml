@@ -7,24 +7,24 @@
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-dark.png</image:loc>
-      <image:title>Chalkboard 2.6.2 dark theme</image:title>
-      <image:caption>Chalkboard 2.6.2 infinite whiteboard in dark mode with frame, shapes, Database cylinder, labeled arrows, and sticky note.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/hero-drag-poster.png</image:loc>
+      <image:title>Chalkboard 2.6.4 connected architecture board</image:title>
+      <image:caption>Chalkboard 2.6.4 running natively on Linux (Wayland) showing Web Client, API Server, Database, and Redis Cache with bound arrows.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-light.png</image:loc>
-      <image:title>Chalkboard 2.6.2 light theme</image:title>
-      <image:caption>Chalkboard 2.6.2 infinite whiteboard in light mode with adaptive ink and floating toolbar.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-arrows-poster.png</image:loc>
+      <image:title>Chalkboard 2.6.4 bound arrows</image:title>
+      <image:caption>Curved bound arrow with midpoint handle connecting Gateway and Worker boxes.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-light.png</image:loc>
-      <image:title>Chalkboard collapsible Style Inspector</image:title>
-      <image:caption>Collapsible Style Inspector panel editing stroke, font, and size in light mode.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-text-poster.png</image:loc>
+      <image:title>Chalkboard 2.6.4 inline Pango text</image:title>
+      <image:caption>Multi-line Latin and Devanagari text wrapping cleanly inside a rectangle via Pango.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/about-dark.png</image:loc>
-      <image:title>About Chalkboard 2.6.2</image:title>
-      <image:caption>About Chalkboard 2.6.2 native Libadwaita dialog on Linux.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-export-poster.png</image:loc>
+      <image:title>Chalkboard 2.6.4 Export Board dialog</image:title>
+      <image:caption>Native Libadwaita Export Board dialog with PNG scale and transparency controls.</image:caption>
     </image:image>
   </url>
 </urlset>

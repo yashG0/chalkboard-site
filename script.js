@@ -1,264 +1,198 @@
-(() => {
-  const root = document.documentElement;
-  const mediaDark = window.matchMedia('(prefers-color-scheme: dark)');
-  const heroImg = document.getElementById('hero-preview-img');
-  const themeButtons = document.querySelectorAll('.theme-btn');
+(function () {
+  'use strict';
 
-  function effectiveDark(mode) {
-    return mode === 'dark' || (mode === 'system' && mediaDark.matches);
+  var root = document.documentElement;
+  var statusEl = document.getElementById('a11y-status');
+  var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+  function announce(msg) {
+    if (!statusEl) return;
+    statusEl.textContent = '';
+    window.setTimeout(function () {
+      statusEl.textContent = msg;
+    }, 30);
   }
 
-  function applyTheme(mode) {
-    const safe = ['system', 'light', 'dark'].includes(mode) ? mode : 'system';
-    root.setAttribute('data-theme', safe);
+  // Theme switcher (system / light / dark)
+  var themeButtons = Array.prototype.slice.call(document.querySelectorAll('.theme-btn'));
+
+  function setTheme(value) {
+    root.setAttribute('data-theme', value);
     try {
-      localStorage.setItem('chalkboard-theme', safe);
-    } catch (_) {}
-
-    themeButtons.forEach((btn) => {
-      const active = btn.dataset.themeValue === safe;
-      btn.setAttribute('aria-checked', String(active));
+      localStorage.setItem('chalkboard-theme', value);
+    } catch (e) {}
+    themeButtons.forEach(function (btn) {
+      var active = btn.getAttribute('data-theme-value') === value;
+      btn.setAttribute('aria-checked', active ? 'true' : 'false');
     });
-
-    if (heroImg) {
-      const isDark = effectiveDark(safe);
-      heroImg.src = isDark ? heroImg.dataset.dark : heroImg.dataset.light;
-    }
-    const activeTab = document.querySelector('.gallery-tabs .tab-btn.is-active');
-    const gImg = document.getElementById('gallery-img');
-    if (activeTab && gImg && activeTab.dataset.shotLight) {
-      gImg.src = effectiveDark(safe) ? activeTab.dataset.shot : activeTab.dataset.shotLight;
-    }
   }
 
-  themeButtons.forEach((btn) => {
-    btn.addEventListener('click', () => applyTheme(btn.dataset.themeValue));
+  var initialTheme = root.getAttribute('data-theme') || 'system';
+  setTheme(initialTheme);
+
+  themeButtons.forEach(function (btn, idx) {
+    btn.addEventListener('click', function () {
+      var val = btn.getAttribute('data-theme-value');
+      setTheme(val);
+      announce('Theme set to ' + val);
+    });
+    btn.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowDown') {
+        e.preventDefault();
+        var next = themeButtons[(idx + 1) % themeButtons.length];
+        next.focus();
+        next.click();
+      } else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') {
+        e.preventDefault();
+        var prev = themeButtons[(idx - 1 + themeButtons.length) % themeButtons.length];
+        prev.focus();
+        prev.click();
+      }
+    });
   });
 
-  mediaDark.addEventListener('change', () => {
-    if (root.getAttribute('data-theme') === 'system') {
-      applyTheme('system');
-    }
-  });
+  // Mobile nav menu
+  var menuToggle = document.getElementById('menu-toggle');
+  var primaryNav = document.getElementById('primary-nav');
 
-  applyTheme(root.getAttribute('data-theme') || 'system');
-
-  // Mobile navigation toggle
-  const menuToggle = document.getElementById('menu-toggle');
-  const primaryNav = document.getElementById('primary-nav');
-
-  function setMenuOpen(open) {
+  function closeMenu() {
     if (!menuToggle || !primaryNav) return;
-    menuToggle.setAttribute('aria-expanded', String(open));
-    primaryNav.classList.toggle('is-open', open);
+    menuToggle.setAttribute('aria-expanded', 'false');
+    primaryNav.classList.remove('is-open');
   }
 
   if (menuToggle && primaryNav) {
-    menuToggle.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setMenuOpen(menuToggle.getAttribute('aria-expanded') !== 'true');
+    menuToggle.addEventListener('click', function () {
+      var open = menuToggle.getAttribute('aria-expanded') === 'true';
+      menuToggle.setAttribute('aria-expanded', open ? 'false' : 'true');
+      primaryNav.classList.toggle('is-open', !open);
     });
-
-    primaryNav.querySelectorAll('a').forEach((link) => {
-      link.addEventListener('click', () => setMenuOpen(false));
+    primaryNav.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', closeMenu);
     });
-
-    document.addEventListener('click', (e) => {
-      if (
-        primaryNav.classList.contains('is-open') &&
-        !primaryNav.contains(e.target) &&
-        !menuToggle.contains(e.target)
-      ) {
-        setMenuOpen(false);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
+    document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && primaryNav.classList.contains('is-open')) {
-        setMenuOpen(false);
+        closeMenu();
         menuToggle.focus();
       }
     });
-
-    window.matchMedia('(min-width: 820px)').addEventListener('change', (e) => {
-      if (e.matches) setMenuOpen(false);
-    });
   }
 
-  // Brand logo click always scrolls smoothly to very top of page
-  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.brand').forEach((link) => {
-    link.addEventListener('click', (e) => {
-      e.preventDefault();
-      if (primaryNav) primaryNav.classList.remove('is-open');
-      if (menuToggle) menuToggle.setAttribute('aria-expanded', 'false');
-      window.scrollTo({
-        top: 0,
-        behavior: reducedMotion.matches ? 'auto' : 'smooth',
-      });
-      if (window.location.hash) {
-        history.replaceState(null, '', window.location.pathname + window.location.search);
+  // Video clips: hero autoplays muted loop unless reduced-motion; feature clips play on demand
+  var clipBoxes = Array.prototype.slice.call(document.querySelectorAll('.media-frame'));
+
+  function syncButton(video, btn) {
+    var paused = video.paused;
+    btn.textContent = paused ? 'Play' : 'Pause';
+    btn.setAttribute('aria-pressed', paused ? 'true' : 'false');
+    var label = btn.getAttribute('data-base-label') || 'recording';
+    btn.setAttribute('aria-label', (paused ? 'Play ' : 'Pause ') + label);
+  }
+
+  clipBoxes.forEach(function (box) {
+    var video = box.querySelector('video');
+    var btn = box.querySelector('.clip-toggle');
+    if (!video || !btn) return;
+
+    var rawLabel = btn.getAttribute('aria-label') || 'recording';
+    btn.setAttribute('data-base-label', rawLabel.replace(/^(Play|Pause)\s+/i, ''));
+
+    var wantsAutoplay = video.getAttribute('data-autoplay') === 'true';
+    if (wantsAutoplay && !reducedMotion.matches) {
+      var p = video.play();
+      if (p && typeof p.catch === 'function') {
+        p.catch(function () {
+          syncButton(video, btn);
+        });
       }
-    });
-  });
-
-  const a11yStatus = document.getElementById('a11y-status');
-  function announce(message) {
-    if (!a11yStatus) return;
-    a11yStatus.textContent = '';
-    requestAnimationFrame(() => { a11yStatus.textContent = message; });
-  }
-
-  function bindTablistKeyboard(tablist) {
-    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
-    tabs.forEach((tab, idx) => {
-      tab.addEventListener('keydown', (e) => {
-        let targetIdx = null;
-        if (e.key === 'ArrowRight') targetIdx = (idx + 1) % tabs.length;
-        else if (e.key === 'ArrowLeft') targetIdx = (idx - 1 + tabs.length) % tabs.length;
-        else if (e.key === 'Home') targetIdx = 0;
-        else if (e.key === 'End') targetIdx = tabs.length - 1;
-        if (targetIdx !== null) {
-          e.preventDefault();
-          tabs[targetIdx].focus();
-          tabs[targetIdx].click();
-        }
-      });
-    });
-  }
-
-  document.querySelectorAll('[role="tablist"]').forEach(bindTablistKeyboard);
-
-  // Hero canvas background preview toggle (mirrors Chalkboard's own Preferences)
-  const heroSurface = document.getElementById('hero-surface');
-  document.querySelectorAll('.hero-bg-toggle .chip').forEach((chip) => {
-    chip.addEventListener('click', () => {
-      document.querySelectorAll('.hero-bg-toggle .chip').forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', String(active));
-      });
-      if (heroSurface) {
-        heroSurface.classList.remove('bg-grid', 'bg-dots', 'bg-solid');
-        heroSurface.classList.add(`bg-${chip.dataset.bg}`);
-      }
-    });
-  });
-
-  // Screenshot gallery switcher + preload + lightbox
-  const galleryPanel = document.getElementById('gallery-panel');
-  const galleryImg = document.getElementById('gallery-img');
-  const galleryCaption = document.getElementById('gallery-caption');
-  document.querySelectorAll('.gallery-tabs .tab-btn').forEach((btn) => {
-    if (btn.dataset.shot) {
-      const preload = new Image();
-      preload.src = btn.dataset.shot;
+    } else {
+      video.pause();
     }
-    btn.addEventListener('click', () => {
-      document.querySelectorAll('.gallery-tabs .tab-btn').forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-        b.setAttribute('tabindex', active ? '0' : '-1');
-      });
-      if (galleryPanel && btn.id) {
-        galleryPanel.setAttribute('aria-labelledby', btn.id);
+    syncButton(video, btn);
+
+    btn.addEventListener('click', function () {
+      if (video.paused) {
+        var playPromise = video.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(function () {});
+        }
+      } else {
+        video.pause();
       }
-      if (galleryImg) {
-        const useLight = !effectiveDark(root.getAttribute('data-theme') || 'system');
-        galleryImg.src = (useLight && btn.dataset.shotLight) ? btn.dataset.shotLight : btn.dataset.shot;
-        galleryImg.alt = btn.dataset.caption;
-        galleryImg.classList.toggle('is-exported', btn.dataset.exported === 'true');
-      }
-      if (galleryCaption) {
-        galleryCaption.textContent = btn.dataset.caption;
-      }
+      syncButton(video, btn);
     });
+
+    video.addEventListener('play', function () { syncButton(video, btn); });
+    video.addEventListener('pause', function () { syncButton(video, btn); });
   });
 
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightbox-img');
-  const zoomBtn = document.getElementById('gallery-zoom-btn');
-  const heroZoomBtn = document.getElementById('hero-zoom-btn');
-  const closeBtn = document.getElementById('lightbox-close');
-
-  if (zoomBtn && lightbox && lightboxImg && galleryImg) {
-    zoomBtn.addEventListener('click', () => {
-      lightboxImg.src = galleryImg.src;
-      lightboxImg.alt = galleryImg.alt;
-      lightbox.showModal();
+  if (typeof reducedMotion.addEventListener === 'function') {
+    reducedMotion.addEventListener('change', function (e) {
+      if (e.matches) {
+        clipBoxes.forEach(function (box) {
+          var v = box.querySelector('video');
+          var b = box.querySelector('.clip-toggle');
+          if (v && !v.paused) {
+            v.pause();
+            if (b) syncButton(v, b);
+          }
+        });
+      }
     });
   }
-  if (heroZoomBtn && lightbox && lightboxImg && heroImg) {
-    heroZoomBtn.addEventListener('click', () => {
-      lightboxImg.src = heroImg.src;
-      lightboxImg.alt = heroImg.alt;
-      lightbox.showModal();
-    });
-  }
-  if (closeBtn && lightbox) {
-    closeBtn.addEventListener('click', () => lightbox.close());
-  }
-  if (lightbox) {
-    lightbox.addEventListener('click', (e) => {
-      if (e.target === lightbox) lightbox.close();
-    });
-  }
-
-  // Install method tabs
-  const installTabs = document.querySelectorAll('.install-tabs .tab-btn');
-  installTabs.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      installTabs.forEach((b) => {
-        const active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', String(active));
-        b.setAttribute('tabindex', active ? '0' : '-1');
-        const panel = document.getElementById(b.getAttribute('aria-controls'));
-        if (panel) panel.hidden = !active;
-      });
-    });
-  });
-
-  // Jump to beta tab when clicking hero "Windows & macOS beta" link
-  const betaJump = document.getElementById('beta-jump');
-  const winTab = document.getElementById('tab-windows');
-  if (betaJump && winTab) {
-    betaJump.addEventListener('click', () => {
-      winTab.click();
-    });
-  }
-
-  // Shortcut modifier toggle (Linux/Windows Ctrl vs macOS ⌘)
-  const keyOsBtns = document.querySelectorAll('.key-os-toggle .chip');
-  keyOsBtns.forEach((chip) => {
-    chip.addEventListener('click', () => {
-      const os = chip.dataset.keyOs === 'mac' ? 'mac' : 'win';
-      keyOsBtns.forEach((c) => {
-        const active = c === chip;
-        c.classList.toggle('is-active', active);
-        c.setAttribute('aria-pressed', String(active));
-      });
-      document.querySelectorAll('#shortcuts kbd[data-win][data-mac]').forEach((k) => {
-        k.textContent = os === 'mac' ? k.dataset.mac : k.dataset.win;
-      });
-      announce(os === 'mac' ? 'Showing macOS Command shortcuts' : 'Showing Linux and Windows Ctrl shortcuts');
-    });
-  });
 
   // Copy buttons
-  document.querySelectorAll('.copy-btn').forEach((btn) => {
-    btn.addEventListener('click', async () => {
-      const text = btn.dataset.copy || '';
-      try {
-        await navigator.clipboard.writeText(text);
-        const orig = btn.textContent;
-        btn.textContent = 'Copied!';
-        announce('Copied to clipboard');
-        setTimeout(() => { btn.textContent = orig; }, 1600);
-      } catch (_) {
-        btn.textContent = 'Select & copy';
+  document.querySelectorAll('.copy-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var text = btn.getAttribute('data-copy') || '';
+      if (!text) return;
+      var orig = btn.textContent;
+      function done() {
+        btn.textContent = 'Copied';
+        announce('Command copied to clipboard');
+        window.setTimeout(function () {
+          btn.textContent = orig;
+        }, 1600);
       }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done).catch(function () {});
+      } else {
+        var ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          done();
+        } catch (e) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
+
+  // Keyboard shortcuts OS toggle (Linux/Windows vs macOS)
+  var keyToggleBtns = Array.prototype.slice.call(document.querySelectorAll('.key-os-toggle .chip'));
+  var kbdEls = Array.prototype.slice.call(document.querySelectorAll('#reference kbd[data-win][data-mac]'));
+
+  function setKeyOs(os) {
+    keyToggleBtns.forEach(function (btn) {
+      var active = btn.getAttribute('data-key-os') === os;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    kbdEls.forEach(function (el) {
+      el.textContent = el.getAttribute(os === 'mac' ? 'data-mac' : 'data-win');
+    });
+  }
+
+  keyToggleBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var os = btn.getAttribute('data-key-os');
+      setKeyOs(os);
+      announce('Showing ' + (os === 'mac' ? 'macOS' : 'Linux and Windows') + ' shortcuts');
     });
   });
 })();
