@@ -556,26 +556,15 @@ code {
   line-height: 1.5;
 }
 
-/* Story Placeholder */
-.story-placeholder {
-  border: 1px dashed var(--rule-strong);
-  border-radius: 8px;
-  background: var(--surface);
-  padding: 20px 24px;
-  max-width: 68ch;
-}
-
-.placeholder-tag {
-  font-size: 0.75rem;
-  font-weight: 700;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--accent);
-  margin-bottom: 6px;
-}
-
-.placeholder-text {
+/* Story */
+.story-copy {
+  max-width: 64ch;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
   color: var(--fg-muted);
+  font-size: 1rem;
+  line-height: 1.65;
 }
 
 /* Download */
