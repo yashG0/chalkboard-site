@@ -195,4 +195,43 @@
       announce('Showing ' + (os === 'mac' ? 'macOS' : 'Linux and Windows') + ' shortcuts');
     });
   });
+
+  // Accessible screenshot lightbox (<dialog>)
+  var lightbox = document.getElementById('lightbox');
+  var lightboxImg = document.getElementById('lightbox-img');
+  var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxClose = document.getElementById('lightbox-close');
+  var lastTrigger = null;
+
+  if (lightbox && lightboxImg && lightboxClose && typeof lightbox.showModal === 'function') {
+    document.querySelectorAll('.shot-btn').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        lastTrigger = btn;
+        var src = btn.getAttribute('data-full') || '';
+        var caption = btn.getAttribute('data-caption') || '';
+        var thumb = btn.querySelector('img');
+        lightboxImg.src = src;
+        lightboxImg.alt = thumb ? thumb.alt : caption;
+        if (lightboxCaption) lightboxCaption.textContent = caption;
+        lightbox.showModal();
+        lightboxClose.focus();
+      });
+    });
+
+    lightboxClose.addEventListener('click', function () {
+      lightbox.close();
+    });
+
+    lightbox.addEventListener('click', function (e) {
+      if (e.target === lightbox) lightbox.close();
+    });
+
+    lightbox.addEventListener('close', function () {
+      lightboxImg.removeAttribute('src');
+      if (lastTrigger && typeof lastTrigger.focus === 'function') {
+        lastTrigger.focus();
+      }
+      lastTrigger = null;
+    });
+  }
 })();

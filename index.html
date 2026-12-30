@@ -22,7 +22,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Chalkboard">
   <meta property="og:title" content="Chalkboard — Draw your system. Move things. The arrows keep up.">
-  <meta property="og:description" content="Offline desktop whiteboard built with Python, GTK4, and Libadwaita. Local .chalk files, zero accounts, GPL-3.0. Stable on Linux (v2.6.4); unsigned Windows &amp; macOS previews available.">
+  <meta property="og:description" content="Offline desktop whiteboard built with Python, GTK4, and Libadwaita. Local .chalk files, zero accounts, GPL-3.0. Stable on Linux (v2.6.5); unsigned Windows &amp; macOS previews available.">
   <meta property="og:url" content="https://chalkboard.yashgaurkar.me/">
   <meta property="og:image" content="https://chalkboard.yashgaurkar.me/assets/og-card.png?v=3">
   <meta property="og:image:secure_url" content="https://chalkboard.yashgaurkar.me/assets/og-card.png?v=3">
@@ -102,7 +102,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" href="assets/fonts/Shantell_Sans-Informal_Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero-drag-poster.png?v=2.6.5" as="image">
-  <link rel="stylesheet" href="styles.css?v=4.6">
+  <link rel="stylesheet" href="styles.css?v=4.7">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -117,7 +117,8 @@
       <nav class="main-nav" id="primary-nav" aria-label="Primary navigation">
         <div class="nav-links">
           <a href="#features">Features</a>
-          <a href="#story">Story</a>
+          <a href="#screenshots">Demo</a>
+          <a href="#use-cases">Use cases</a>
           <a href="#download">Download</a>
           <a href="#reference">FAQ</a>
           <a href="https://github.com/yashG0/chalkboard" target="_blank" rel="noopener noreferrer">GitHub</a>
@@ -153,14 +154,18 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1 id="hero-title">Draw your system.<br>Move things.<br>The arrows keep up.</h1>
-          <p class="lead">An offline desktop whiteboard that saves plain <code>.chalk</code> files in whatever folder you pick.</p>
+          <p class="lead">A simple, offline whiteboard for mapping ideas, software architecture, workflows and diagrams. Draw freely, connect shapes with arrows that stay attached, and save everything directly to your computer.</p>
 
           <div class="hero-actions">
-            <a class="btn-primary" href="#download">Download v2.6.5</a>
+            <div class="hero-cta-row">
+              <a class="btn-primary" href="#download">Download for Linux</a>
+              <a class="btn-secondary" href="#demo">Watch the demo</a>
+            </div>
             <p class="hero-meta">
-              <span>Linux stable</span>
+              <span>v2.6.5 Linux stable</span>
               <span>Windows &amp; macOS beta</span>
               <span>GPL-3.0</span>
+              <a class="meta-link" href="https://github.com/yashG0/chalkboard" target="_blank" rel="noopener noreferrer">GitHub</a>
             </p>
           </div>
         </div>
@@ -196,7 +201,7 @@
         <h2 id="features-title">What it does</h2>
 
         <div class="feature-list">
-          <article class="feature-row">
+          <article class="feature-row is-lead-feature">
             <figure class="media-frame feature-media">
               <div class="clip-box" style="aspect-ratio: 760 / 380;">
                 <video
@@ -219,8 +224,8 @@
               </figcaption>
             </figure>
             <div class="feature-copy">
-              <h3>Bound arrows</h3>
-              <p>Arrows snap onto shape borders, bend smoothly via their midpoint handle, and stay attached when you rearrange a diagram.</p>
+              <h3>Your connections stay connected.</h3>
+              <p>Connect shapes with arrows that remain attached when you move things around. Rearrange your diagram without constantly fixing connections.</p>
             </div>
           </article>
 
@@ -247,8 +252,8 @@
               </figcaption>
             </figure>
             <div class="feature-copy">
-              <h3>Inline text</h3>
-              <p>Double-click any shape or arrow to type inline; Pango wraps multi-line and Devanagari text identically on canvas and in exports.</p>
+              <h3>Put explanations where they belong.</h3>
+              <p>Add text directly to your canvas to label shapes, explain connections and organize your thoughts. Multi-line and Devanagari text wrap identically on canvas and in exports.</p>
             </div>
           </article>
 
@@ -275,38 +280,153 @@
               </figcaption>
             </figure>
             <div class="feature-copy">
-              <h3>Export</h3>
-              <p>Export clean SVG or 1&times;/2&times;/3&times; PNG with optional transparency, or copy the current selection straight to the clipboard.</p>
+              <h3>Your work shouldn't stay locked in the app.</h3>
+              <p>Export your boards as clean SVG or 1&times;/2&times;/3&times; PNG with optional transparency, or copy a selection straight to your clipboard for docs and slides.</p>
             </div>
           </article>
         </div>
 
         <div class="specs-grid">
           <div class="spec-col">
-            <h3>Also included</h3>
+            <h3>Sketch without getting in your way.</h3>
+            <p class="spec-lead">Use simple drawing tools to turn rough ideas into understandable diagrams.</p>
             <ul>
-              <li>Rectangles, ellipses, diamonds, Database cylinder, frames, sticky notes, lines, pen, highlighter, and eraser</li>
-              <li>Seeded Sketchy rendering per shape and stylus pressure via <code>Gtk.GestureStylus</code></li>
+              <li>Rectangles, ellipses, diamonds, Database cylinder, frames, sticky notes, lines, curved arrows, pen, highlighter, and eraser</li>
+              <li>Optional Sketchy hand-drawn look per shape and stylus pressure via <code>Gtk.GestureStylus</code></li>
               <li><span class="draw-sample">Shantell Sans</span>, Sans, and Mono fonts; grid, dots, or solid canvas</li>
-              <li>Native Focus Mode (<code>Ctrl+Shift+F</code>) and <code>F11</code> fullscreen</li>
-              <li>Local <code>.chalk</code> ZIP format with 30-second autosave recovery; opens legacy <code>.chalkboard.json</code></li>
+              <li>Focus Mode (<code>Ctrl+Shift+F</code>) and <code>F11</code> fullscreen when you want just the canvas</li>
+              <li>Local <code>.chalk</code> ZIP files with 30-second autosave recovery; opens legacy <code>.chalkboard.json</code></li>
             </ul>
           </div>
           <div class="spec-col">
             <h3>Current limits</h3>
+            <p class="spec-lead">Good to know before you rely on Chalkboard for a project.</p>
             <ul>
               <li>No real-time multiplayer, accounts, or cloud sync</li>
               <li>Windows and macOS builds are early unsigned previews (<code>v2.7.0-beta.5</code>)</li>
               <li>macOS <code>.dmg</code> currently still requires Homebrew Python (<code>brew install python3</code>)</li>
               <li>Flatpak requires the GNOME 51 runtime (<code>flathub</code> repo reference included)</li>
-              <li>Windows &amp; macOS manual parity rows are still untested on clean hardware</li>
+              <li>Windows &amp; macOS manual parity checks are still untested on clean hardware</li>
             </ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3. Story -->
+    <!-- 3. Closer Look: Full Demo & Screenshots -->
+    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <h2 id="screenshots-title">Take a closer look</h2>
+        <p class="section-intro">Everything you need to sketch ideas, map systems and organize your thoughts — in one focused workspace.</p>
+
+        <figure class="media-frame demo-figure" id="demo">
+          <div class="clip-box">
+            <video
+              class="app-clip"
+              controls
+              muted
+              playsinline
+              preload="none"
+              width="1240"
+              height="760"
+              poster="assets/demo-poster.png?v=2.6.2"
+              aria-label="19.5-second silent Chalkboard demo: opening the workspace, drawing Client, API Server, and Database, connecting bound arrows, dragging a box, and switching to light mode"
+            >
+              <source src="assets/demo.mp4?v=2.6.2" type="video/mp4">
+            </video>
+          </div>
+          <figcaption class="caption">Full 19.5s silent recording from native Chalkboard on Linux (Wayland): drawing Client &rarr; API Server &rarr; Database, dragging a connected box, and switching to light mode.</figcaption>
+        </figure>
+
+        <div class="gallery-grid">
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/canvas-dark.png?v=2.6.2" data-caption="Your ideas, in one focused workspace." aria-label="Enlarge screenshot: Main workspace in dark mode">
+              <img src="assets/canvas-dark.png?v=2.6.2" alt="Chalkboard dark-mode workspace showing a Backend Services frame, Web Client, API Server, Auth Valid diamond, Database cylinder, Redis Cache, and sticky note" width="1240" height="760" loading="lazy">
+            </button>
+            <figcaption class="caption">Your ideas, in one focused workspace.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/inspector-light.png?v=2.6.2" data-caption="Connections that stay in place when you move things — Style Inspector pulled open in light mode." aria-label="Enlarge screenshot: Connected shapes with Style Inspector in light mode">
+              <img src="assets/inspector-light.png?v=2.6.2" alt="Chalkboard light-mode workspace with the collapsible Style Inspector open while editing a connected API Server box" width="1240" height="760" loading="lazy">
+            </button>
+            <figcaption class="caption">Connections that stay in place when you move things.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-workflow.png?v=2.6.5" data-caption="Visualize processes from beginning to end." aria-label="Enlarge screenshot: Release workflow diagram">
+              <img src="assets/shot-workflow.png?v=2.6.5" alt="Chalkboard diagram showing a release workflow from Open PR through Checks Pass decision diamond to Tag Release, Fix Issues retry loop, and Live" width="1240" height="760" loading="lazy">
+            </button>
+            <figcaption class="caption">Visualize processes from beginning to end.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/feat-text-poster.png?v=2.6.5" data-caption="Add context wherever your ideas need it." aria-label="Enlarge screenshot: Inline text wrapping">
+              <img src="assets/feat-text-poster.png?v=2.6.5" alt="Chalkboard rectangle showing inline wrapped Latin and Devanagari text rendered with Pango" width="640" height="340" loading="lazy">
+            </button>
+            <figcaption class="caption">Add context wherever your ideas need it.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-brainstorm.png?v=2.6.5" data-caption="Keep related ideas organized with frames and sticky notes." aria-label="Enlarge screenshot: Frames and sticky notes study board">
+              <img src="assets/shot-brainstorm.png?v=2.6.5" alt="Chalkboard light-mode study board with Core Concepts and To Review frames containing sticky notes, shapes, and labeled arrows" width="1240" height="760" loading="lazy">
+            </button>
+            <figcaption class="caption">Keep related ideas organized.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/feat-export-poster.png?v=2.6.5" data-caption="Take your diagrams anywhere with image and vector exports." aria-label="Enlarge screenshot: Export Board dialog">
+              <img src="assets/feat-export-poster.png?v=2.6.5" alt="Chalkboard Export Board dialog showing PNG format, 2x scale, and Transparent Background switch" width="760" height="440" loading="lazy">
+            </button>
+            <figcaption class="caption">Take your diagrams anywhere with image and vector exports.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Real-World Use Cases -->
+    <section class="section" id="use-cases" aria-labelledby="use-cases-title">
+      <div class="container">
+        <h2 id="use-cases-title">Made for thinking visually</h2>
+        <p class="section-intro">From planning software systems to organizing everyday ideas, Chalkboard gives you a simple space to think, sketch and connect.</p>
+
+        <div class="usecase-grid">
+          <article class="usecase-card">
+            <button type="button" class="shot-btn" data-full="assets/canvas-dark.png?v=2.6.2" data-caption="Example software architecture diagram sketched in Chalkboard." aria-label="Enlarge software architecture example">
+              <img src="assets/canvas-dark.png?v=2.6.2" alt="Software architecture diagram sketched in Chalkboard with Web Client, API Server, Auth Valid diamond, PostgreSQL cylinder, and Redis Cache" width="1240" height="760" loading="lazy">
+            </button>
+            <h3>Software architecture</h3>
+            <p>Sketch APIs, databases, services and their connections before writing code.</p>
+          </article>
+
+          <article class="usecase-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-workflow.png?v=2.6.5" data-caption="Example workflow diagram sketched in Chalkboard." aria-label="Enlarge workflow planning example">
+              <img src="assets/shot-workflow.png?v=2.6.5" alt="Release workflow diagram sketched in Chalkboard with decision diamond and retry loop" width="1240" height="760" loading="lazy">
+            </button>
+            <h3>Workflow planning</h3>
+            <p>Break complicated processes into understandable steps and decisions.</p>
+          </article>
+
+          <article class="usecase-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-brainstorm.png?v=2.6.5" data-caption="Example study and brainstorming board sketched in Chalkboard." aria-label="Enlarge learning and brainstorming example">
+              <img src="assets/shot-brainstorm.png?v=2.6.5" alt="HTTP study notes board sketched in Chalkboard using frames, sticky notes, and connected boxes" width="1240" height="760" loading="lazy">
+            </button>
+            <h3>Learning and brainstorming</h3>
+            <p>Organize concepts, connect ideas and make complicated topics easier to understand.</p>
+          </article>
+
+          <article class="usecase-card">
+            <button type="button" class="shot-btn" data-full="assets/shot-database.png?v=2.6.5" data-caption="Example database schema diagram sketched in Chalkboard." aria-label="Enlarge database design example">
+              <img src="assets/shot-database.png?v=2.6.5" alt="Database schema diagram sketched in Chalkboard with users, boards, and shapes tables linked by 1:N arrows to a PostgreSQL cylinder" width="1240" height="760" loading="lazy">
+            </button>
+            <h3>Database design</h3>
+            <p>Sketch tables, relationships and system structures before implementing your database.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Story -->
     <section class="section" id="story" aria-labelledby="story-title">
       <div class="container">
         <h2 id="story-title">Why I built it</h2>
@@ -323,6 +443,10 @@
       <div class="container">
         <h2 id="download-title">Download</h2>
         <p class="section-intro">Stable on Linux (<code class="nowrap">v2.6.5</code>). Windows and macOS are unsigned previews (<code class="nowrap">v2.7.0-beta.5</code>).</p>
+
+        <div class="why-chalkboard">
+          <p><strong>Why Chalkboard instead of a browser tab?</strong> It opens as a native desktop app, works without internet, needs no account, and saves plain <code>.chalk</code> files in folders you control — free under GPL-3.0.</p>
+        </div>
 
         <div class="download-primary">
           <div class="download-primary-row">
@@ -519,7 +643,15 @@ chalkboard</code></pre>
     </div>
   </footer>
 
+  <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
+    <div class="lightbox-bar">
+      <p class="lightbox-caption" id="lightbox-caption"></p>
+      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged screenshot">Close</button>
+    </div>
+    <img id="lightbox-img" src="" alt="">
+  </dialog>
+
   <div class="sr-only" id="a11y-status" role="status" aria-live="polite" aria-atomic="true"></div>
-  <script src="script.js?v=4.0" defer></script>
+  <script src="script.js?v=4.1" defer></script>
 </body>
 </html>
