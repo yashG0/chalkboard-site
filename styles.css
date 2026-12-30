@@ -876,6 +876,29 @@ code {
 /* Download */
 .download-primary {
   max-width: 760px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.dl-step-label {
+  font-size: 0.95rem;
+  color: var(--fg);
+  margin-bottom: 10px;
+}
+
+.dl-btn-meta {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  color: var(--caption);
+}
+
+.checksum-list-inline {
+  padding: 10px 0 0;
+}
+
+.release-links {
+  margin-top: 8px;
 }
 
 .download-primary-row {
