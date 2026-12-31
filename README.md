@@ -12,7 +12,7 @@ Static landing page for **[Chalkboard](https://github.com/yashG0/chalkboard)** �
   - `feat-arrows.mp4` (`5.1s`) — drawing and curving a bound arrow.
   - `feat-text.mp4` (`4.3s`) — inline Pango text wrapping (Latin & Devanagari).
   - `feat-export.mp4` (`3.8s`) — native Export Board dialog.
-- **Honest downloads** — One recommended Linux Flatpak download (`v2.6.5`), secondary disclosure for `.deb`, `AppImage`, Source (Meson), and unsigned Windows/macOS preview builds (`v2.7.0-beta.5`), plus collapsed SHA-256 checksums.
+- **Honest downloads** — One recommended Linux Flatpak download (`v2.6.7`), secondary disclosure for `.deb`, `AppImage`, Source (Meson), and unsigned Windows/macOS preview builds (`v2.7.0-beta.5`), plus collapsed SHA-256 checksums.
 - **Collapsed reference** — Keyboard shortcuts (with `Linux / Windows` ↔ `macOS` toggle) and FAQ tucked at the bottom.
 - **Accessibility & SEO** — Skip link, semantic landmarks, keyboard-navigable theme switcher & controls, WCAG AA+ caption contrast (`>= 5.56:1`), `prefers-reduced-motion` support, Open Graph/Twitter cards, JSON-LD (`SoftwareApplication`), `robots.txt`, `sitemap.xml`, and `site.webmanifest`.
 - **Zero frameworks or build step** — Pure static HTML, CSS, and vanilla JavaScript.
