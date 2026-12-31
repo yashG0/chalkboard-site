@@ -3,27 +3,47 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
   <url>
     <loc>https://chalkboard.yashgaurkar.me/</loc>
-    <lastmod>2026-12-28</lastmod>
+    <lastmod>2026-12-31</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/hero-drag-poster.png</image:loc>
-      <image:title>Chalkboard 2.6.4 connected architecture board</image:title>
-      <image:caption>Chalkboard 2.6.4 running natively on Linux (Wayland) showing Web Client, API Server, Database, and Redis Cache with bound arrows.</image:caption>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/db-tables-dark.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 Database Tables and Table Schema panel (dark mode)</image:title>
+      <image:caption>Native Database Table shapes linked by 1:N arrows with the sticky Style inspector and dedicated right-side Table Schema panel.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-arrows-poster.png</image:loc>
-      <image:title>Chalkboard 2.6.4 bound arrows</image:title>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/db-tables-light.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 Database Tables and Table Schema panel (light mode)</image:title>
+      <image:caption>Native Database Table shapes and Table Schema panel in light mode.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/hero-drag-poster.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 connected architecture board</image:title>
+      <image:caption>Chalkboard 2.6.7 running natively on Linux (Wayland) showing Web Client, API Server, Database, and Redis Cache with bound arrows.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/canvas-dark.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 backend architecture workspace</image:title>
+      <image:caption>Backend Services frame with shapes, PostgreSQL cylinder, Redis Cache, sticky note, and bound arrows.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/inspector-light.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 redesigned sticky Style inspector</image:title>
+      <image:caption>Sticky Style inspector open in light mode with circular swatches, segmented controls, and value readouts.</image:caption>
+    </image:image>
+    <image:image>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-arrows-poster.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 bound arrows</image:title>
       <image:caption>Curved bound arrow with midpoint handle connecting Gateway and Worker boxes.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-text-poster.png</image:loc>
-      <image:title>Chalkboard 2.6.4 inline Pango text</image:title>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-text-poster.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 inline Pango text</image:title>
       <image:caption>Multi-line Latin and Devanagari text wrapping cleanly inside a rectangle via Pango.</image:caption>
     </image:image>
     <image:image>
-      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-export-poster.png</image:loc>
-      <image:title>Chalkboard 2.6.4 Export Board dialog</image:title>
+      <image:loc>https://chalkboard.yashgaurkar.me/assets/feat-export-poster.webp</image:loc>
+      <image:title>Chalkboard 2.6.7 Export Board dialog</image:title>
       <image:caption>Native Libadwaita Export Board dialog with PNG scale and transparency controls.</image:caption>
     </image:image>
   </url>
