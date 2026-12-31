@@ -1336,3 +1336,48 @@ kbd {
     flex-direction: column;
   }
 }
+
+/* Interactive v2.6.7 screenshot preview switcher */
+.new-eyebrow {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 6px;
+}
+
+.shot-switch-box {
+  line-height: 0;
+}
+
+.shot-switch-box .shot-btn {
+  display: block;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: zoom-in;
+}
+
+.shot-switch-box img {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.new-shot-bar {
+  flex-wrap: wrap;
+  gap: 8px 12px;
+}
+
+.shot-preview-toggle {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.shot-preview-toggle .chip {
+  min-height: 30px;
+  padding: 0 10px;
+  font-size: 0.75rem;
+}

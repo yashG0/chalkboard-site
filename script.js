@@ -196,6 +196,33 @@
     });
   });
 
+  // Interactive v2.6.7 Database Tables Dark / Light screenshot switcher
+  var dbShotImg = document.getElementById('db-shot-img');
+  var dbShotTrigger = document.getElementById('db-shot-trigger');
+  var dbShotBtns = Array.prototype.slice.call(document.querySelectorAll('.shot-preview-toggle .chip'));
+
+  if (dbShotImg && dbShotTrigger && dbShotBtns.length) {
+    dbShotBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var mode = btn.getAttribute('data-shot-mode');
+        var src = btn.getAttribute('data-src');
+        if (!src) return;
+        dbShotBtns.forEach(function (b) {
+          var active = b === btn;
+          b.classList.toggle('is-active', active);
+          b.setAttribute('aria-pressed', active ? 'true' : 'false');
+        });
+        dbShotImg.src = src;
+        dbShotTrigger.setAttribute('data-full', src);
+        dbShotTrigger.setAttribute(
+          'data-caption',
+          'Chalkboard v2.6.7 (' + mode + ' mode) showing native Database Tables, the sticky Style inspector, and the dedicated Table Schema panel.'
+        );
+        announce('Showing ' + mode + ' mode screenshot');
+      });
+    });
+  }
+
   // Accessible screenshot lightbox (<dialog>)
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');

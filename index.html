@@ -203,6 +203,43 @@
         <div class="feature-list">
           <article class="feature-row is-lead-feature">
             <figure class="media-frame feature-media">
+              <div class="clip-box shot-switch-box">
+                <button
+                  type="button"
+                  class="shot-btn"
+                  id="db-shot-trigger"
+                  data-full="assets/db-tables-dark.webp?v=2.6.7"
+                  data-caption="Chalkboard v2.6.7 showing native Database Tables, the sticky Style inspector, and the dedicated right-side Table Schema panel."
+                  aria-label="Enlarge screenshot: Database Tables and Table Schema panel"
+                >
+                  <img
+                    id="db-shot-img"
+                    src="assets/db-tables-dark.webp?v=2.6.7"
+                    alt="Chalkboard v2.6.7 showing users, boards, and shapes Database Tables linked by 1:N arrows, with the sticky Style inspector on the left and dedicated Table Schema panel on the right"
+                    width="1240"
+                    height="760"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                </button>
+              </div>
+              <figcaption class="caption-row new-shot-bar">
+                <span class="caption">Real v2.6.7 capture &mdash; click to enlarge.</span>
+                <div class="shot-preview-toggle" role="group" aria-label="Preview Database Tables screenshot theme">
+                  <button type="button" class="chip is-active" data-shot-mode="dark" data-src="assets/db-tables-dark.webp?v=2.6.7" aria-pressed="true">Dark</button>
+                  <button type="button" class="chip" data-shot-mode="light" data-src="assets/db-tables-light.webp?v=2.6.7" aria-pressed="false">Light</button>
+                </div>
+              </figcaption>
+            </figure>
+            <div class="feature-copy">
+              <p class="new-eyebrow">New in v2.6.7</p>
+              <h3>Design database tables right on the canvas.</h3>
+              <p>Drop a native Database Table (<kbd>G</kbd>) with crisp vector text, <code>PK</code>/<code>FK</code>/<code>UQ</code> badges, and row-level arrows. Edit fields from the dedicated right-side <strong>Table Schema</strong> panel with a sticky <strong>Add field</strong> footer, alongside the redesigned sticky <strong>Style</strong> inspector.</p>
+            </div>
+          </article>
+
+          <article class="feature-row">
+            <figure class="media-frame feature-media">
               <div class="clip-box" style="aspect-ratio: 760 / 380;">
                 <video
                   class="app-clip"
@@ -291,11 +328,14 @@
             <h3>Sketch without getting in your way.</h3>
             <p class="spec-lead">Use simple drawing tools to turn rough ideas into understandable diagrams.</p>
             <ul>
-              <li>Rectangles, ellipses, diamonds, Database cylinder, frames, sticky notes, lines, curved arrows, pen, highlighter, and eraser</li>
+              <li>Rectangles, ellipses, diamonds, Database cylinder, native Database Table (<kbd>G</kbd>), frames, sticky notes, lines, curved arrows, pen, highlighter, and eraser</li>
+              <li>Dedicated right-side <strong>Table Schema</strong> panel with sticky <strong>Add field</strong> footer, quick SQL types, and <code>PK</code>/<code>FK</code>/<code>UQ</code> badges</li>
+              <li>Redesigned sticky <strong>Style</strong> inspector with circular swatches, segmented pill tracks, and inline value readouts</li>
+              <li>tldraw-style inline text editing: auto-expanding standalone text, dark ink on sticky notes, and <code>Ctrl+Enter</code> commit</li>
               <li>Optional Sketchy hand-drawn look per shape and stylus pressure via <code>Gtk.GestureStylus</code></li>
               <li><span class="draw-sample">Shantell Sans</span>, Sans, and Mono fonts; grid, dots, or solid canvas</li>
               <li>Focus Mode (<code>Ctrl+Shift+F</code>) and <code>F11</code> fullscreen when you want just the canvas</li>
-              <li>Local <code>.chalk</code> ZIP files with 30-second autosave recovery; opens legacy <code>.chalkboard.json</code></li>
+              <li>Crash-safe local <code>.chalk</code> ZIP saves and SVG/PNG exports with <code>fsync</code> + POSIX parent-dir <code>fsync</code>; opens legacy <code>.chalkboard.json</code></li>
             </ul>
           </div>
           <div class="spec-col">
@@ -416,11 +456,11 @@
           </article>
 
           <article class="usecase-card">
-            <button type="button" class="shot-btn" data-full="assets/shot-database.webp?v=2.6.5" data-caption="Example database schema diagram sketched in Chalkboard." aria-label="Enlarge database design example">
-              <img src="assets/shot-database.webp?v=2.6.5" alt="Database schema diagram sketched in Chalkboard with users, boards, and shapes tables linked by 1:N arrows to a PostgreSQL cylinder" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
+            <button type="button" class="shot-btn" data-full="assets/db-tables-dark.webp?v=2.6.7" data-caption="Native Database Table shapes, sticky Style inspector, and dedicated Table Schema panel in Chalkboard v2.6.7." aria-label="Enlarge database design example">
+              <img src="assets/db-tables-dark.webp?v=2.6.7" alt="Database schema diagram built in Chalkboard v2.6.7 with users, boards, and shapes tables linked by 1:N arrows and the Table Schema panel open" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
             </button>
             <h3>Database design</h3>
-            <p>Sketch tables, relationships and system structures before implementing your database.</p>
+            <p>Sketch tables, columns, constraints, and relationships with native ER tables before implementing your database.</p>
           </article>
         </div>
       </div>
@@ -585,7 +625,7 @@ flatpak install --user flathub org.gnome.Platform//51</code></pre>
                 <h3>Tools</h3>
                 <dl>
                   <div><dt>Select / Rectangle / Ellipse</dt><dd><kbd>V</kbd> <kbd>R</kbd> <kbd>O</kbd></dd></div>
-                  <div><dt>Diamond / Database / Line</dt><dd><kbd>D</kbd> <kbd>B</kbd> <kbd>L</kbd></dd></div>
+                  <div><dt>Diamond / Database / Table / Line</dt><dd><kbd>D</kbd> <kbd>B</kbd> <kbd>G</kbd> <kbd>L</kbd></dd></div>
                   <div><dt>Arrow / Pen / Highlighter</dt><dd><kbd>A</kbd> <kbd>P</kbd> <kbd>H</kbd></dd></div>
                   <div><dt>Text / Frame / Note / Eraser</dt><dd><kbd>T</kbd> <kbd>F</kbd> <kbd>N</kbd> <kbd>X</kbd></dd></div>
                   <div><dt>Lock current tool</dt><dd><kbd>Q</kbd></dd></div>
@@ -594,7 +634,7 @@ flatpak install --user flathub org.gnome.Platform//51</code></pre>
               <div>
                 <h3>View &amp; editing</h3>
                 <dl>
-                  <div><dt>Pan canvas</dt><dd><kbd>Space</kbd>+Drag</dd></div>
+                  <div><dt>Pan / Finish text edit</dt><dd><kbd>Space</kbd>+Drag <kbd data-win="Ctrl+Enter" data-mac="⌘Enter">Ctrl+Enter</kbd></dd></div>
                   <div><dt>Zoom in / out / reset</dt><dd><kbd data-win="Ctrl+=" data-mac="⌘=">Ctrl+=</kbd> <kbd data-win="Ctrl+-" data-mac="⌘-">Ctrl+-</kbd> <kbd data-win="Ctrl+0" data-mac="⌘0">Ctrl+0</kbd></dd></div>
                   <div><dt>Fit all / Fit selection</dt><dd><kbd data-win="Ctrl+1" data-mac="⌘1">Ctrl+1</kbd> <kbd data-win="Ctrl+2" data-mac="⌘2">Ctrl+2</kbd></dd></div>
                   <div><dt>Undo / Redo</dt><dd><kbd data-win="Ctrl+Z" data-mac="⌘Z">Ctrl+Z</kbd> <kbd data-win="Ctrl+Shift+Z" data-mac="⇧⌘Z">Ctrl+Shift+Z</kbd></dd></div>
