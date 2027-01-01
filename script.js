@@ -196,53 +196,155 @@
     });
   });
 
-  // Interactive v2.6.7 Database Tables Dark / Light screenshot switcher
-  var dbShotImg = document.getElementById('db-shot-img');
-  var dbShotTrigger = document.getElementById('db-shot-trigger');
-  var dbShotBtns = Array.prototype.slice.call(document.querySelectorAll('.shot-preview-toggle .chip'));
-
-  if (dbShotImg && dbShotTrigger && dbShotBtns.length) {
-    dbShotBtns.forEach(function (btn) {
+  // Interactive Dark / Light screenshot switchers (Database Tables & Architecture)
+  function bindShotSwitcher(imgId, triggerId, containerSelector, labelBase) {
+    var img = document.getElementById(imgId);
+    var trigger = document.getElementById(triggerId);
+    var group = document.querySelector(containerSelector);
+    if (!img || !trigger || !group) return;
+    var btns = Array.prototype.slice.call(group.querySelectorAll('.chip'));
+    btns.forEach(function (btn) {
       btn.addEventListener('click', function () {
         var mode = btn.getAttribute('data-shot-mode');
         var src = btn.getAttribute('data-src');
         if (!src) return;
-        dbShotBtns.forEach(function (b) {
+        btns.forEach(function (b) {
           var active = b === btn;
           b.classList.toggle('is-active', active);
           b.setAttribute('aria-pressed', active ? 'true' : 'false');
         });
-        dbShotImg.src = src;
-        dbShotTrigger.setAttribute('data-full', src);
-        dbShotTrigger.setAttribute(
-          'data-caption',
-          'Chalkboard v2.6.7 (' + mode + ' mode) showing native Database Tables, the sticky Style inspector, and the dedicated Table Schema panel.'
-        );
+        img.src = src;
+        trigger.setAttribute('data-full', src);
+        trigger.setAttribute('data-caption', labelBase + ' (' + mode + ' mode).');
         announce('Showing ' + mode + ' mode screenshot');
       });
     });
   }
 
-  // Accessible screenshot lightbox (<dialog>)
+  bindShotSwitcher(
+    'db-shot-img',
+    'db-shot-trigger',
+    '.shot-preview-toggle:not([data-switch-target])',
+    'Chalkboard v2.6.7 native Database Tables, sticky Style inspector, and dedicated Table Schema panel'
+  );
+  bindShotSwitcher(
+    'arch-shot-img',
+    'arch-shot-trigger',
+    '.shot-preview-toggle[data-switch-target="arch"]',
+    'Chalkboard v2.6.7 system architecture diagram with frame grouping and labeled arrows'
+  );
+
+  // Walkthrough click-to-play overlay + chapter jump buttons
+  var wtVideo = document.getElementById('walkthrough-video');
+  var wtPlay = document.getElementById('walkthrough-play');
+  var chapterBtns = Array.prototype.slice.call(document.querySelectorAll('.chapter-btn'));
+
+  if (wtVideo && wtPlay) {
+    // Hide native controls until playback begins so the poster overlay stays clean.
+    wtVideo.controls = false;
+    function activateWalkthrough() {
+      wtPlay.hidden = true;
+      wtVideo.controls = true;
+    }
+    wtPlay.addEventListener('click', function () {
+      activateWalkthrough();
+      var p = wtVideo.play();
+      if (p && typeof p.catch === 'function') p.catch(function () {});
+      wtVideo.focus();
+    });
+    wtVideo.addEventListener('play', activateWalkthrough);
+    chapterBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var sec = parseFloat(btn.getAttribute('data-seek') || '0');
+        activateWalkthrough();
+        chapterBtns.forEach(function (b) { b.classList.toggle('is-active', b === btn); });
+        function seekAndPlay() {
+          try { wtVideo.currentTime = sec; } catch (e) {}
+          var p = wtVideo.play();
+          if (p && typeof p.catch === 'function') p.catch(function () {});
+        }
+        if (wtVideo.readyState >= 1) {
+          seekAndPlay();
+        } else {
+          wtVideo.addEventListener('loadedmetadata', seekAndPlay, { once: true });
+          wtVideo.load();
+        }
+      });
+    });
+  }
+
+  // Accessible screenshot lightbox (<dialog>) with prev/next keyboard navigation
   var lightbox = document.getElementById('lightbox');
   var lightboxImg = document.getElementById('lightbox-img');
   var lightboxCaption = document.getElementById('lightbox-caption');
+  var lightboxCount = document.getElementById('lightbox-count');
+  var lightboxPrev = document.getElementById('lightbox-prev');
+  var lightboxNext = document.getElementById('lightbox-next');
   var lightboxClose = document.getElementById('lightbox-close');
+  var shotButtons = Array.prototype.slice.call(document.querySelectorAll('.shot-btn'));
+  var currentShotIndex = -1;
   var lastTrigger = null;
 
+  function showShotAt(index) {
+    if (!shotButtons.length || !lightboxImg) return;
+    currentShotIndex = (index + shotButtons.length) % shotButtons.length;
+    var btn = shotButtons[currentShotIndex];
+    var src = btn.getAttribute('data-full') || '';
+    var caption = btn.getAttribute('data-caption') || '';
+    var thumb = btn.querySelector('img');
+    lightboxImg.src = src;
+    lightboxImg.alt = thumb ? thumb.alt : caption;
+    if (lightboxCaption) lightboxCaption.textContent = caption;
+    if (lightboxCount) lightboxCount.textContent = (currentShotIndex + 1) + ' / ' + shotButtons.length;
+  }
+
   if (lightbox && lightboxImg && lightboxClose && typeof lightbox.showModal === 'function') {
-    document.querySelectorAll('.shot-btn').forEach(function (btn) {
+    shotButtons.forEach(function (btn, idx) {
       btn.addEventListener('click', function () {
         lastTrigger = btn;
-        var src = btn.getAttribute('data-full') || '';
-        var caption = btn.getAttribute('data-caption') || '';
-        var thumb = btn.querySelector('img');
-        lightboxImg.src = src;
-        lightboxImg.alt = thumb ? thumb.alt : caption;
-        if (lightboxCaption) lightboxCaption.textContent = caption;
+        showShotAt(idx);
         lightbox.showModal();
         lightboxClose.focus();
       });
+    });
+
+    // Use-case "View example" links open the matching screenshot directly
+    document.querySelectorAll('.shot-link[data-open-shot]').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var target = link.getAttribute('data-open-shot') || '';
+        lastTrigger = link;
+        var matchIdx = shotButtons.findIndex(function (b) {
+          return b.getAttribute('data-full') === target;
+        });
+        if (matchIdx >= 0) {
+          showShotAt(matchIdx);
+        } else {
+          currentShotIndex = -1;
+          lightboxImg.src = target;
+          lightboxImg.alt = 'Chalkboard example screenshot';
+          if (lightboxCaption) lightboxCaption.textContent = 'Chalkboard v2.6.7 example';
+          if (lightboxCount) lightboxCount.textContent = '';
+        }
+        lightbox.showModal();
+        lightboxClose.focus();
+      });
+    });
+
+    if (lightboxPrev) {
+      lightboxPrev.addEventListener('click', function () { showShotAt(currentShotIndex - 1); });
+    }
+    if (lightboxNext) {
+      lightboxNext.addEventListener('click', function () { showShotAt(currentShotIndex + 1); });
+    }
+
+    lightbox.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        showShotAt(currentShotIndex - 1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        showShotAt(currentShotIndex + 1);
+      }
     });
 
     lightboxClose.addEventListener('click', function () {

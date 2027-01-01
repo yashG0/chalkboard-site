@@ -104,7 +104,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap">
   <link rel="preload" href="assets/fonts/Shantell_Sans-Informal_Regular.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/hero-drag-poster.webp?v=2.6.7" as="image" type="image/webp">
-  <link rel="stylesheet" href="styles.css?v=4.9">
+  <link rel="stylesheet" href="styles.css?v=5.0">
 </head>
 <body id="top">
   <a class="skip-link" href="#main">Skip to main content</a>
@@ -358,12 +358,13 @@
     <!-- 3. Closer Look: Full Demo & Screenshots -->
     <section class="section" id="screenshots" aria-labelledby="screenshots-title">
       <div class="container">
-        <h2 id="screenshots-title">Take a closer look</h2>
-        <p class="section-intro">Everything you need to sketch ideas, map systems and organize your thoughts — in one focused workspace.</p>
+        <h2 id="screenshots-title">See Chalkboard in action.</h2>
+        <p class="section-intro">Take a closer look at how Chalkboard helps you draw, connect and organize ideas in one focused workspace.</p>
 
-        <figure class="media-frame demo-figure" id="demo">
-          <div class="clip-box">
+        <figure class="media-frame demo-figure walkthrough-block" id="demo">
+          <div class="clip-box walkthrough-box">
             <video
+              id="walkthrough-video"
               class="app-clip"
               controls
               muted
@@ -372,55 +373,83 @@
               width="1240"
               height="760"
               poster="assets/demo-poster.webp?v=2.6.7"
-              aria-label="14.0-second silent Chalkboard v2.6.7 demo: dragging a connected box with bound arrows, switching to light mode, and adding fields to a native Database Table in the Table Schema panel"
+              aria-label="14.0-second silent Chalkboard v2.6.7 walkthrough: dragging a connected box with bound arrows, editing a native Database Table in the Table Schema panel, and switching to light mode while adding a field"
             >
               <source src="assets/demo.mp4?v=2.6.7" type="video/mp4">
             </video>
+            <button type="button" class="walkthrough-play-overlay" id="walkthrough-play" aria-label="Play 14-second Chalkboard walkthrough">
+              <span class="play-pill">
+                <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M4 2.5l9 5.5-9 5.5z" fill="currentColor"/></svg>
+                <span>Play walkthrough (0:14)</span>
+              </span>
+            </button>
           </div>
-          <figcaption class="caption">Full 14.0s silent recording from native Chalkboard v2.6.7: dragging a connected box, switching light/dark themes, and adding fields to a Database Table in the Table Schema panel.</figcaption>
+          <figcaption class="walkthrough-meta">
+            <p class="caption">Recorded natively from Chalkboard v2.6.7 (Linux, Wayland) — silent 14.0s clip, loaded only when you press play.</p>
+            <div class="chapter-strip" role="group" aria-label="Jump to walkthrough timestamp">
+              <button type="button" class="chapter-btn" data-seek="0"><span>0:00</span> Drag connected shapes</button>
+              <button type="button" class="chapter-btn" data-seek="6"><span>0:06</span> Table Schema panel</button>
+              <button type="button" class="chapter-btn" data-seek="10"><span>0:10</span> Light mode &amp; new field</button>
+            </div>
+          </figcaption>
         </figure>
+
+        <div class="showcase-featured">
+          <figure class="shot-card featured-shot">
+            <button type="button" class="shot-btn" id="arch-shot-trigger" data-full="assets/canvas-dark.webp?v=2.6.7" data-caption="System architecture diagram in Chalkboard v2.6.7 with frame grouping, labeled arrows, database cylinder, and sticky note." aria-label="Enlarge screenshot: System architecture workspace">
+              <img id="arch-shot-img" src="assets/canvas-dark.webp?v=2.6.7" alt="Chalkboard workspace showing a Backend Services frame, Web Client, API Server, Auth Valid diamond, PostgreSQL cylinder, Redis Cache, and sticky note" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
+            </button>
+            <figcaption class="caption-row new-shot-bar">
+              <span class="caption"><strong>System architecture</strong> &mdash; grouped inside a frame with labeled arrows and a sticky note.</span>
+              <div class="shot-preview-toggle" data-switch-target="arch" role="group" aria-label="Preview architecture screenshot theme">
+                <button type="button" class="chip is-active" data-shot-mode="dark" data-src="assets/canvas-dark.webp?v=2.6.7" aria-pressed="true">Dark</button>
+                <button type="button" class="chip" data-shot-mode="light" data-src="assets/canvas-light.webp?v=2.6.7" aria-pressed="false">Light</button>
+              </div>
+            </figcaption>
+          </figure>
+        </div>
 
         <div class="gallery-grid">
           <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/canvas-dark.webp?v=2.6.7" data-caption="Your ideas, in one focused workspace." aria-label="Enlarge screenshot: Main workspace in dark mode">
-              <img src="assets/canvas-dark.webp?v=2.6.7" alt="Chalkboard dark-mode workspace showing a Backend Services frame, Web Client, API Server, Auth Valid diamond, Database cylinder, Redis Cache, and sticky note" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <figcaption class="caption">Your ideas, in one focused workspace.</figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/inspector-light.webp?v=2.6.7" data-caption="Connections that stay in place when you move things — sticky Style Inspector open in light mode." aria-label="Enlarge screenshot: Connected shapes with Style Inspector in light mode">
+            <button type="button" class="shot-btn" data-full="assets/inspector-light.webp?v=2.6.7" data-caption="Canvas interaction in light mode with the sticky Style inspector open for a selected API Server node." aria-label="Enlarge screenshot: Connected shapes with Style Inspector in light mode">
               <img src="assets/inspector-light.webp?v=2.6.7" alt="Chalkboard light-mode workspace with the sticky redesigned Style Inspector open while editing a connected API Server box" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
             </button>
-            <figcaption class="caption">Connections that stay in place when you move things.</figcaption>
+            <figcaption class="caption"><strong>Canvas interaction &amp; styling</strong> &mdash; select shapes and adjust stroke, fill, edges, and text from the sticky inspector.</figcaption>
           </figure>
 
           <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/shot-workflow.webp?v=2.6.7" data-caption="Visualize processes from beginning to end." aria-label="Enlarge screenshot: Release workflow diagram">
+            <button type="button" class="shot-btn" data-full="assets/shot-workflow.webp?v=2.6.7" data-caption="Release workflow diagram from Open PR through Checks Pass decision diamond, retry loop, Tag Release, and Live." aria-label="Enlarge screenshot: Release workflow diagram">
               <img src="assets/shot-workflow.webp?v=2.6.7" alt="Chalkboard diagram showing a release workflow from Open PR through Checks Pass decision diamond to Tag Release, Fix Issues retry loop, and Live" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
             </button>
-            <figcaption class="caption">Visualize processes from beginning to end.</figcaption>
+            <figcaption class="caption"><strong>Workflow planning</strong> &mdash; stage gates, decision diamonds, and curved retry loops.</figcaption>
           </figure>
 
           <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/feat-text-poster.webp?v=2.6.7" data-caption="Add context wherever your ideas need it." aria-label="Enlarge screenshot: Inline text wrapping">
-              <img src="assets/feat-text-poster.webp?v=2.6.7" alt="Chalkboard rectangle showing inline wrapped Latin and Devanagari text rendered with Pango" width="640" height="340" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <figcaption class="caption">Add context wherever your ideas need it.</figcaption>
-          </figure>
-
-          <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/shot-brainstorm.webp?v=2.6.7" data-caption="Keep related ideas organized with frames and sticky notes." aria-label="Enlarge screenshot: Frames and sticky notes study board">
+            <button type="button" class="shot-btn" data-full="assets/shot-brainstorm.webp?v=2.6.7" data-caption="Study and brainstorming board with Core Concepts and To Review frames, sticky notes, and labeled arrows." aria-label="Enlarge screenshot: Frames and sticky notes study board">
               <img src="assets/shot-brainstorm.webp?v=2.6.7" alt="Chalkboard light-mode study board with Core Concepts and To Review frames containing sticky notes, shapes, and labeled arrows" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
             </button>
-            <figcaption class="caption">Keep related ideas organized.</figcaption>
+            <figcaption class="caption"><strong>Frames &amp; sticky notes</strong> &mdash; cluster rough notes and ideas without clutter.</figcaption>
           </figure>
 
           <figure class="shot-card">
-            <button type="button" class="shot-btn" data-full="assets/feat-export-poster.webp?v=2.6.7" data-caption="Take your diagrams anywhere with image and vector exports." aria-label="Enlarge screenshot: Export Board dialog">
+            <button type="button" class="shot-btn is-contain" data-full="assets/feat-text-poster.webp?v=2.6.7" data-caption="Inline Pango text wrapping with Latin and Devanagari scripts rendered identically on canvas and export." aria-label="Enlarge screenshot: Inline text wrapping">
+              <img src="assets/feat-text-poster.webp?v=2.6.7" alt="Chalkboard rectangle showing inline wrapped Latin and Devanagari text rendered with Pango" width="640" height="340" loading="lazy" decoding="async" fetchpriority="low">
+            </button>
+            <figcaption class="caption"><strong>Inline text</strong> &mdash; multi-line Pango shaping including Devanagari script.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn is-contain" data-full="assets/feat-export-poster.webp?v=2.6.7" data-caption="Export Board dialog with SVG/PNG format, 1x/2x/3x scale, and optional transparent background." aria-label="Enlarge screenshot: Export Board dialog">
               <img src="assets/feat-export-poster.webp?v=2.6.7" alt="Chalkboard Export Board dialog showing PNG format, 2x scale, and Transparent Background switch" width="760" height="440" loading="lazy" decoding="async" fetchpriority="low">
             </button>
-            <figcaption class="caption">Take your diagrams anywhere with image and vector exports.</figcaption>
+            <figcaption class="caption"><strong>Export Board dialog</strong> &mdash; PNG (1&times;/2&times;/3&times;, transparent) or crisp SVG.</figcaption>
+          </figure>
+
+          <figure class="shot-card">
+            <button type="button" class="shot-btn" data-full="assets/about-dark.webp?v=2.6.7" data-caption="Native Libadwaita About dialog for Chalkboard v2.6.7 showing What's New, Details, Credits, and Legal." aria-label="Enlarge screenshot: Chalkboard About dialog">
+              <img src="assets/about-dark.webp?v=2.6.7" alt="Chalkboard v2.6.7 native Libadwaita About dialog over a dark architecture board" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
+            </button>
+            <figcaption class="caption"><strong>Native desktop app</strong> &mdash; built with GTK4 and Libadwaita, saved locally as <code>.chalk</code> files.</figcaption>
           </figure>
         </div>
       </div>
@@ -430,39 +459,61 @@
     <section class="section" id="use-cases" aria-labelledby="use-cases-title">
       <div class="container">
         <h2 id="use-cases-title">Made for thinking visually</h2>
-        <p class="section-intro">From planning software systems to organizing everyday ideas, Chalkboard gives you a simple space to think, sketch and connect.</p>
+        <p class="section-intro">Practical ways developers use Chalkboard offline — without fighting rigid diagram templates or browser tabs.</p>
 
-        <div class="usecase-grid">
-          <article class="usecase-card">
-            <button type="button" class="shot-btn" data-full="assets/canvas-dark.webp?v=2.6.7" data-caption="Example software architecture diagram sketched in Chalkboard." aria-label="Enlarge software architecture example">
-              <img src="assets/canvas-dark.webp?v=2.6.7" alt="Software architecture diagram sketched in Chalkboard with Web Client, API Server, Auth Valid diamond, PostgreSQL cylinder, and Redis Cache" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <h3>Software architecture</h3>
-            <p>Sketch APIs, databases, services and their connections before writing code.</p>
+        <div class="usecase-list">
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Software architecture planning</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/canvas-dark.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Explaining how clients, APIs, caches, and databases talk before writing code.</p>
+            <p><strong>How Chalkboard helps:</strong> Group components in frames, label bound arrows with protocols, and rearrange nodes without breaking links.</p>
           </article>
 
-          <article class="usecase-card">
-            <button type="button" class="shot-btn" data-full="assets/shot-workflow.webp?v=2.6.7" data-caption="Example workflow diagram sketched in Chalkboard." aria-label="Enlarge workflow planning example">
-              <img src="assets/shot-workflow.webp?v=2.6.7" alt="Release workflow diagram sketched in Chalkboard with decision diamond and retry loop" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <h3>Workflow planning</h3>
-            <p>Break complicated processes into understandable steps and decisions.</p>
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Database schema design</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/db-tables-dark.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Keeping table columns, SQL types, and foreign-key relationships readable during design reviews.</p>
+            <p><strong>How Chalkboard helps:</strong> Native Database Tables with <code>PK</code>/<code>FK</code>/<code>UQ</code> badges, row-level arrow binding, and a dedicated Table Schema panel.</p>
           </article>
 
-          <article class="usecase-card">
-            <button type="button" class="shot-btn" data-full="assets/shot-brainstorm.webp?v=2.6.7" data-caption="Example study and brainstorming board sketched in Chalkboard." aria-label="Enlarge learning and brainstorming example">
-              <img src="assets/shot-brainstorm.webp?v=2.6.7" alt="HTTP study notes board sketched in Chalkboard using frames, sticky notes, and connected boxes" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <h3>Learning and brainstorming</h3>
-            <p>Organize concepts, connect ideas and make complicated topics easier to understand.</p>
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Backend service relationships</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/inspector-light.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Tracing which service hits which queue, datastore, or gateway as requirements shift.</p>
+            <p><strong>How Chalkboard helps:</strong> Drag boxes freely while attached arrows follow, and differentiate roles with stroke colors and dashed lines.</p>
           </article>
 
-          <article class="usecase-card">
-            <button type="button" class="shot-btn" data-full="assets/db-tables-dark.webp?v=2.6.7" data-caption="Native Database Table shapes, sticky Style inspector, and dedicated Table Schema panel in Chalkboard v2.6.7." aria-label="Enlarge database design example">
-              <img src="assets/db-tables-dark.webp?v=2.6.7" alt="Database schema diagram built in Chalkboard v2.6.7 with users, boards, and shapes tables linked by 1:N arrows and the Table Schema panel open" width="1240" height="760" loading="lazy" decoding="async" fetchpriority="low">
-            </button>
-            <h3>Database design</h3>
-            <p>Sketch tables, columns, constraints, and relationships with native ER tables before implementing your database.</p>
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Workflow visualization</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/shot-workflow.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Mapping CI pipelines, release gates, and retry loops that are hard to parse in plain text.</p>
+            <p><strong>How Chalkboard helps:</strong> Combine rectangles, decision diamonds, and curved labeled arrows to show happy paths and failure branches clearly.</p>
+          </article>
+
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Network diagrams</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/canvas-light.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Sketching gateways, subnets, and endpoints quickly during debugging or incident notes.</p>
+            <p><strong>How Chalkboard helps:</strong> Open a local board offline, draw clean vector edges or sketchy drafts, and export PNG/SVG straight into your runbook.</p>
+          </article>
+
+          <article class="usecase-item">
+            <div class="usecase-head">
+              <h3>Technical brainstorming</h3>
+              <button type="button" class="text-link shot-link" data-open-shot="assets/shot-brainstorm.webp?v=2.6.7">View example</button>
+            </div>
+            <p><strong>Problem:</strong> Capturing rough ideas, trade-offs, and study notes before structure exists.</p>
+            <p><strong>How Chalkboard helps:</strong> Drop sticky notes, frames, inline text, and freehand marks onto an infinite local canvas with zero login friction.</p>
           </article>
         </div>
       </div>
@@ -692,12 +743,17 @@ flatpak install --user flathub org.gnome.Platform//51</code></pre>
   <dialog class="lightbox" id="lightbox" aria-label="Enlarged screenshot">
     <div class="lightbox-bar">
       <p class="lightbox-caption" id="lightbox-caption"></p>
-      <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged screenshot">Close</button>
+      <div class="lightbox-actions">
+        <span class="lightbox-count" id="lightbox-count" aria-live="polite"></span>
+        <button type="button" class="lightbox-nav" id="lightbox-prev" aria-label="Previous screenshot">&larr;</button>
+        <button type="button" class="lightbox-nav" id="lightbox-next" aria-label="Next screenshot">&rarr;</button>
+        <button type="button" class="lightbox-close" id="lightbox-close" aria-label="Close enlarged screenshot">Close</button>
+      </div>
     </div>
     <img id="lightbox-img" alt="">
   </dialog>
 
   <div class="sr-only" id="a11y-status" role="status" aria-live="polite" aria-atomic="true"></div>
-  <script src="script.js?v=4.2" defer></script>
+  <script src="script.js?v=4.3" defer></script>
 </body>
 </html>

@@ -1382,3 +1382,212 @@ kbd {
   font-size: 0.75rem;
   cursor: pointer;
 }
+
+/* Walkthrough overlay & chapter strip */
+.walkthrough-box {
+  position: relative;
+}
+
+.walkthrough-play-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  background: rgba(14, 15, 16, 0.28);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.15s ease;
+}
+
+.walkthrough-play-overlay:hover,
+.walkthrough-play-overlay:focus-visible {
+  background: rgba(14, 15, 16, 0.42);
+}
+
+.walkthrough-play-overlay[hidden] {
+  display: none;
+}
+
+.play-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--accent-fg);
+  font-size: 0.92rem;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+
+.walkthrough-meta {
+  margin-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.walkthrough-meta .caption {
+  margin-top: 0;
+}
+
+.chapter-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chapter-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 6px;
+  border: 1px solid var(--rule);
+  background: var(--surface);
+  color: var(--fg);
+  font-size: 0.84rem;
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.chapter-btn span {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.chapter-btn:hover,
+.chapter-btn.is-active {
+  border-color: var(--accent);
+}
+
+/* Featured screenshot & uncropped dialog captures */
+.showcase-featured {
+  margin-bottom: 28px;
+}
+
+.featured-shot .shot-btn {
+  border-radius: 10px;
+}
+
+.shot-btn.is-contain {
+  background: #1a1b1d;
+}
+
+.shot-btn.is-contain img {
+  object-fit: contain;
+}
+
+/* Editorial use-case list (no duplicate screenshot cards) */
+.usecase-list {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0;
+  border-top: 1px solid var(--rule);
+}
+
+@media (min-width: 760px) {
+  .usecase-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 44px;
+  }
+}
+
+.usecase-item {
+  padding: 20px 0;
+  border-bottom: 1px solid var(--rule);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.usecase-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.usecase-head h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.shot-link {
+  background: none;
+  border: 0;
+  padding: 0;
+  font-size: 0.84rem;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.usecase-item p {
+  font-size: 0.92rem;
+  line-height: 1.5;
+  color: var(--fg-muted);
+}
+
+.usecase-item p strong {
+  color: var(--fg);
+  font-weight: 600;
+}
+
+/* Lightbox prev/next controls */
+.lightbox-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.lightbox-count {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--caption);
+  margin-right: 4px;
+}
+
+.lightbox-nav {
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: 6px;
+  border: 1px solid var(--rule-strong);
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.lightbox-nav:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+
+@media (max-width: 600px) {
+  .lightbox-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
+  .lightbox-actions {
+    width: 100%;
+    justify-content: flex-end;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .walkthrough-play-overlay {
+    transition: none;
+  }
+}
